@@ -109,6 +109,8 @@ export interface BlogArticle {
   faqs?: { question: string; answer: string }[];
   sources?: { title: string; url: string }[];
   relatedSlugs?: string[];
+  /** Headline numbers shown as stat cards. Only use figures with a source. */
+  stats?: { value: string; label: string; source?: string }[];
 }
 
 export interface Service {

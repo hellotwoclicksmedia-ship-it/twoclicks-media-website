@@ -1,11 +1,14 @@
 import { useParams, Link } from "wouter";
+import { ArrowLeft, ArrowRight, CheckSquare, ChevronRight } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
-import { Section, SectionHeader } from "@/components/ui/section";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { CoverImage } from "@/components/blog/CoverImage";
+import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { ShareButtons } from "@/components/blog/ShareButtons";
+import { ArticleCard } from "@/components/blog/ArticleCard";
 import { blogArticles } from "@/lib/data";
-import { ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { articlePath, categoryLabels, formatDate, slugify } from "@/lib/blog";
+import { coverOgImage, getCover, photographerUrl, unsplashUrl } from "@/lib/covers";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 import {
   SITE_NAME,
@@ -15,35 +18,14 @@ import {
   faqJsonLd,
   type JsonLd,
 } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import type { BlogArticle } from "@shared/schema";
 
-const categoryLabels: Record<BlogArticle["category"], string> = {
-  conversion: "Conversion",
-  speed: "Speed",
-  apps: "Apps",
-  ux: "UX",
-  ai: "AI Commerce",
-};
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
-
-function formatDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
-  ];
-  return `${months[m - 1]} ${d}, ${y}`;
-}
+const AUTHOR_FALLBACK = "TwoClicks Media team";
 
 function articleJsonLd(article: BlogArticle): JsonLd[] {
-  const path = `/learning/${article.slug}`;
+  const path = articlePath(article);
+  const cover = getCover(article.slug);
   const data: JsonLd[] = [
     {
       "@context": "https://schema.org",
@@ -61,11 +43,11 @@ function articleJsonLd(article: BlogArticle): JsonLd[] {
       inLanguage: "en",
       author: { "@type": "Organization", name: article.author ?? SITE_NAME, url: `${SITE_URL}/` },
       publisher: { "@id": `${SITE_URL}/#organization` },
-      image: `${SITE_URL}/og-image.png`,
+      image: cover ? coverOgImage(cover) : `${SITE_URL}/og-image.png`,
     },
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "Learning Hub", path: "/learning" },
+      { name: "Blog", path: "/learning" },
       { name: article.title, path },
     ]),
   ];
@@ -73,104 +55,181 @@ function articleJsonLd(article: BlogArticle): JsonLd[] {
   return data;
 }
 
+function relatedArticles(article: BlogArticle, count = 3): BlogArticle[] {
+  const picked = (article.relatedSlugs ?? [])
+    .map((s) => blogArticles.find((a) => a.slug === s))
+    .filter((a): a is BlogArticle => Boolean(a));
+  for (const a of blogArticles) {
+    if (picked.length >= count) break;
+    if (a.slug !== article.slug && a.category === article.category && !picked.includes(a)) picked.push(a);
+  }
+  return picked.slice(0, count);
+}
+
 export default function ArticleDetail() {
   const { slug } = useParams<{ slug: string }>();
   const article = blogArticles.find((a) => a.slug === slug);
+  const cover = article ? getCover(article.slug) : undefined;
 
   useDocumentTitle(
     article ? article.metaTitle ?? `${article.title} | TwoClicks` : "Article Not Found | TwoClicks",
     article ? article.metaDescription ?? article.summary : "Article not found.",
-    article ? { type: "article", jsonLd: articleJsonLd(article) } : { noindex: true },
+    article
+      ? { type: "article", jsonLd: articleJsonLd(article), image: cover ? coverOgImage(cover) : undefined }
+      : { noindex: true },
   );
 
   if (!article) {
     return (
       <Layout>
-        <Section className="pt-24 lg:pt-32 text-center">
-          <h1 className="text-2xl font-semibold mb-4" data-testid="text-not-found">Article not found</h1>
+        <div className="mx-auto max-w-[720px] px-5 py-32 text-center">
+          <h1 className="mb-4 text-2xl font-semibold" data-testid="text-not-found">Article not found</h1>
           <Link href="/learning" data-testid="link-back-learning">
             <Button variant="outline">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to learning hub
+              Back to the blog
             </Button>
           </Link>
-        </Section>
+        </div>
       </Layout>
     );
   }
 
-  const related = (article.relatedSlugs ?? [])
-    .map((s) => blogArticles.find((a) => a.slug === s))
-    .filter((a): a is BlogArticle => Boolean(a));
+  const url = canonicalUrl(articlePath(article));
+  const date = article.dateModified ?? article.datePublished;
+  const author = article.author ?? AUTHOR_FALLBACK;
+  const [lead, ...intro] = article.content;
+  const sections = article.sections ?? [];
+  const stats = article.stats ?? [];
+  const related = relatedArticles(article);
 
   return (
     <Layout>
-      <Section className="pt-24 lg:pt-32">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/" className="hover:text-primary">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li><Link href="/learning" className="hover:text-primary" data-testid="link-back-learning">Learning Hub</Link></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-foreground line-clamp-1">{article.title}</li>
-          </ol>
-        </nav>
+      <ReadingProgress />
 
-        <div className="max-w-3xl">
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <Badge variant="secondary">{categoryLabels[article.category]}</Badge>
-            <span className="text-sm text-muted-foreground" data-testid="text-article-read-time">{article.readTime}</span>
-            {article.datePublished && (
-              <span className="text-sm text-muted-foreground">
-                · <time dateTime={article.dateModified ?? article.datePublished}>
-                  {article.dateModified ? "Updated " : ""}
-                  {formatDate(article.dateModified ?? article.datePublished)}
-                </time>
-              </span>
-            )}
-            <span className="text-sm text-muted-foreground">· By {article.author ?? "the TwoClicks team"}</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight mb-6" data-testid="text-article-title">
+      <article className="pb-20">
+        <header className="mx-auto max-w-[720px] px-5 pt-10 sm:px-6 lg:pt-16">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link href="/learning" className="transition-colors hover:text-foreground" data-testid="link-back-learning">
+                  Blog
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </li>
+              <li className="font-medium text-primary">{categoryLabels[article.category]}</li>
+            </ol>
+          </nav>
+
+          <h1
+            className="text-[2rem] font-bold leading-[1.15] tracking-tight text-foreground sm:text-[2.75rem]"
+            data-testid="text-article-title"
+          >
             {article.title}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-article-summary">
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl" data-testid="text-article-summary">
             {article.summary}
           </p>
-        </div>
-      </Section>
 
-      <Section variant="card">
-        <article className="max-w-3xl">
-          {article.keyTakeaways && (
-            <Card className="mb-10">
-              <CardContent className="pt-6">
-                <h2 className="text-lg font-semibold mb-4">Key takeaways</h2>
-                <ul className="space-y-3">
-                  {article.keyTakeaways.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+          <div className="mt-8 flex items-center justify-between gap-4 border-y border-border py-4">
+            <div className="flex items-center gap-3">
+              <img
+                src="/favicon.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 flex-none rounded-full border border-border bg-card p-1.5"
+              />
+              <div className="text-sm leading-tight">
+                <p className="font-semibold text-foreground">{author}</p>
+                <p className="mt-1 text-muted-foreground">
+                  <span data-testid="text-article-read-time">{article.readTime}</span>
+                  {date && (
+                    <>
+                      <span aria-hidden="true"> · </span>
+                      <time dateTime={date}>
+                        {article.dateModified ? "Updated " : ""}
+                        {formatDate(date)}
+                      </time>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+            <ShareButtons url={url} title={article.title} />
+          </div>
+        </header>
+
+        <figure className="mx-auto mt-8 max-w-[1080px] sm:px-6">
+          <CoverImage
+            slug={article.slug}
+            priority
+            sizes="(min-width: 1080px) 1032px, 100vw"
+            className="sm:rounded-2xl"
+          />
+          {cover && (
+            <figcaption className="mt-3 px-5 text-center text-xs text-muted-foreground sm:px-0">
+              Photo by{" "}
+              <a href={photographerUrl(cover)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                {cover.photographer}
+              </a>{" "}
+              on{" "}
+              <a href={unsplashUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                Unsplash
+              </a>
+            </figcaption>
           )}
+        </figure>
 
-          {article.content.map((paragraph, index) => (
-            <p key={index} className="text-muted-foreground leading-relaxed mb-6" data-testid={`text-content-${index}`}>
-              {paragraph}
-            </p>
+        <div className="article-body mx-auto mt-12 max-w-[720px] px-5 sm:px-6">
+          {lead && <p className="lead" data-testid="text-content-0">{lead}</p>}
+          {intro.map((p, i) => (
+            <p key={i} data-testid={`text-content-${i + 1}`}>{p}</p>
           ))}
 
-          {article.sections && article.sections.length > 2 && (
-            <nav aria-label="Table of contents" className="my-10 rounded-lg border p-6">
-              <h2 className="text-base font-semibold mb-3">In this guide</h2>
-              <ol className="list-decimal pl-5 space-y-2 text-sm">
-                {article.sections.map((s) => (
+          {article.keyTakeaways && (
+            <aside className="not-prose my-10 rounded-2xl border border-border bg-card p-6 font-sans sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Key takeaways</p>
+              <ul className="plain mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/90 sm:text-base">
+                {article.keyTakeaways.map((t, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-primary" aria-hidden="true" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
+          {stats.length > 0 && (
+            <div
+              className={cn(
+                "not-prose my-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border font-sans",
+                stats.length === 2 && "sm:grid-cols-2",
+                stats.length >= 3 && "sm:grid-cols-3",
+              )}
+            >
+              {stats.map((s) => (
+                <div key={s.value + s.label} className="bg-card p-6">
+                  <p className="text-4xl font-bold tracking-tight text-primary">{s.value}</p>
+                  <p className="mt-2 text-sm leading-snug text-foreground/80">{s.label}</p>
+                  {s.source && <p className="mt-3 text-xs text-muted-foreground">Source: {s.source}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {sections.length > 2 && (
+            <nav aria-label="Table of contents" className="not-prose my-10 rounded-2xl border border-border p-6 font-sans">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">In this guide</p>
+              <ol className="plain mt-4 space-y-2.5 text-[15px] leading-snug sm:text-base">
+                {sections.map((s, i) => (
                   <li key={s.heading}>
-                    <a href={`#${slugify(s.heading)}`} className="text-muted-foreground hover:text-primary">
-                      {s.heading}
+                    <a href={`#${slugify(s.heading)}`} className="plain flex gap-3 text-foreground/85 transition-colors hover:text-primary">
+                      <span className="w-6 flex-none tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{s.heading}</span>
                     </a>
                   </li>
                 ))}
@@ -178,32 +237,26 @@ export default function ArticleDetail() {
             </nav>
           )}
 
-          {article.sections?.map((section) => (
-            <section key={section.heading} className="mt-12">
-              <h2 id={slugify(section.heading)} className="text-2xl font-semibold tracking-tight mb-5 scroll-mt-24">
-                {section.heading}
-              </h2>
-              {section.paragraphs?.map((p, i) => (
-                <p key={i} className="text-muted-foreground leading-relaxed mb-5">{p}</p>
-              ))}
+          {sections.map((section) => (
+            <section key={section.heading}>
+              <h2 id={slugify(section.heading)}>{section.heading}</h2>
+              {section.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
               {section.bullets && (
-                <ul className="list-disc pl-6 space-y-2 mb-5 text-muted-foreground leading-relaxed">
+                <ul>
                   {section.bullets.map((b, i) => <li key={i}>{b}</li>)}
                 </ul>
               )}
               {section.steps && (
-                <ol className="list-decimal pl-6 space-y-2 mb-5 text-muted-foreground leading-relaxed">
+                <ol>
                   {section.steps.map((b, i) => <li key={i}>{b}</li>)}
                 </ol>
               )}
               {section.subsections?.map((sub) => (
-                <div key={sub.heading} className="mt-6">
-                  <h3 className="text-lg font-semibold mb-3">{sub.heading}</h3>
-                  {sub.paragraphs?.map((p, i) => (
-                    <p key={i} className="text-muted-foreground leading-relaxed mb-4">{p}</p>
-                  ))}
+                <div key={sub.heading}>
+                  <h3>{sub.heading}</h3>
+                  {sub.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
                   {sub.bullets && (
-                    <ul className="list-disc pl-6 space-y-2 mb-4 text-muted-foreground leading-relaxed">
+                    <ul>
                       {sub.bullets.map((b, i) => <li key={i}>{b}</li>)}
                     </ul>
                   )}
@@ -211,96 +264,91 @@ export default function ArticleDetail() {
               ))}
             </section>
           ))}
-        </article>
-      </Section>
 
-      {article.checklist && (
-        <Section>
-          <div className="max-w-3xl">
-            <SectionHeader title="Practical Checklist" />
-            <Card>
-              <CardContent className="pt-6">
-                <ul className="space-y-3">
-                  {article.checklist.map((item, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span data-testid={`text-checklist-${index}`}>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-        </Section>
-      )}
+          {article.checklist && (
+            <section>
+              <h2 id="checklist">Checklist</h2>
+              <ul className="plain space-y-3">
+                {article.checklist.map((item, i) => (
+                  <li key={i} className="flex gap-3" data-testid={`text-checklist-${i}`}>
+                    <CheckSquare className="mt-[0.35em] h-5 w-5 flex-none text-primary" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-      {article.faqs && article.faqs.length > 0 && (
-        <Section variant="card">
-          <div className="max-w-3xl">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-8">Frequently asked questions</h2>
-            <div className="space-y-8">
+          {article.faqs && article.faqs.length > 0 && (
+            <section>
+              <h2 id="faq">Frequently asked questions</h2>
               {article.faqs.map((faq) => (
                 <div key={faq.question}>
-                  <h3 className="text-lg font-semibold mb-2">{faq.question}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                  <h3>{faq.question}</h3>
+                  <p>{faq.answer}</p>
                 </div>
+              ))}
+            </section>
+          )}
+
+          {article.sources && article.sources.length > 0 && (
+            <div className="not-prose mt-14 border-t border-border pt-8 font-sans">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Sources</p>
+              <ol className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                {article.sources.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <div className="not-prose mt-12 flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 font-sans sm:flex-row sm:p-8">
+            <img
+              src="/favicon.png"
+              alt=""
+              width={56}
+              height={56}
+              className="h-14 w-14 flex-none rounded-full border border-border bg-background p-2"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Written by</p>
+              <p className="mt-1 text-lg font-semibold text-foreground">{author}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                We're a Shopify CRO agency helping DTC founders turn the traffic they already have into revenue.
+                These guides share the frameworks we use with our clients.
+              </p>
+              <Link href="/audit" data-testid="link-article-audit">
+                <Button className="mt-5" data-testid="button-article-cta">
+                  Get a Shopify conversion audit
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {related.length > 0 && (
+        <section className="border-t border-border bg-card/50 px-5 py-16 sm:px-6 lg:py-20">
+          <div className="mx-auto max-w-[1080px]">
+            <div className="mb-10 flex items-end justify-between gap-4">
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Keep reading</h2>
+              <Link href="/learning" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+                All articles →
+              </Link>
+            </div>
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <ArticleCard key={r.slug} article={r} />
               ))}
             </div>
           </div>
-        </Section>
+        </section>
       )}
-
-      {article.sources && article.sources.length > 0 && (
-        <Section>
-          <div className="max-w-3xl">
-            <h2 className="text-xl font-semibold mb-4">Sources</h2>
-            <ul className="list-disc pl-6 space-y-2 text-sm text-muted-foreground">
-              {article.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Section>
-      )}
-
-      {related.length > 0 && (
-        <Section variant="card">
-          <div className="max-w-3xl">
-            <h2 className="text-xl font-semibold mb-6">Keep reading</h2>
-            <ul className="space-y-4">
-              {related.map((r) => (
-                <li key={r.slug}>
-                  <Link href={`/learning/${r.slug}`} className="font-medium hover:text-primary">
-                    {r.title}
-                  </Link>
-                  <p className="text-sm text-muted-foreground">{r.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Section>
-      )}
-
-      <Section>
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">
-            Want us to review your store?
-          </h2>
-          <p className="text-muted-foreground mb-8">
-            Get a detailed conversion audit with actionable recommendations tailored to your store.
-          </p>
-          <Link href="/audit" data-testid="link-article-audit">
-            <Button size="lg" data-testid="button-article-cta">
-              Get a Shopify Conversion Audit
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
-      </Section>
     </Layout>
   );
 }

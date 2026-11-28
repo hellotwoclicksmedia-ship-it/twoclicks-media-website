@@ -201,6 +201,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "Up to 40%", label: "visibility lift in AI answers from adding statistics, quotes and citations", source: "Aggarwal et al., KDD 2024" },
+    ],
     keyTakeaways: [
       "Write for questions, not adjectives: every product page should answer who it's for, what it's made of, how it fits or works, and how it compares.",
       "Put facts in text, not only in images or hidden tabs, so crawlers can read them.",
@@ -466,6 +469,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "8x+", label: "growth in AI chatbot referrals to Shopify stores, year over year", source: "Shopify, Q1 2026" },
+    ],
     keyTakeaways: [
       "AI visibility fails in four places: access, data, content and trust. Check them in that order.",
       "The fastest fixes are usually in access and data: robots.txt, crawlable content and complete structured data.",
@@ -576,6 +582,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "$0", label: "extra cost: Sidekick is included with Shopify plans (limits vary by plan)", source: "Shopify" },
+    ],
     keyTakeaways: [
       "Sidekick is included with Shopify plans, with features and limits that vary by plan, and it works inside your admin with your staff permissions.",
       "Its biggest CRO value is speed of insight: plain-language questions turned into ShopifyQL reports.",

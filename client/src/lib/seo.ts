@@ -101,7 +101,7 @@ export function serializeJsonLd(data: JsonLd): string {
 /** Build the full set of <head> tags for a page as an HTML string (used at build time). */
 export function renderHeadTags(meta: SeoMeta): string {
   const url = canonicalUrl(meta.path);
-  const image = meta.image ?? DEFAULT_OG_IMAGE;
+  const image = escapeAttr(meta.image ?? DEFAULT_OG_IMAGE);
   const type = meta.type ?? "website";
   const tags = [
     `<title>${escapeText(meta.title)}</title>`,
