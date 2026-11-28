@@ -74,15 +74,41 @@ export interface CaseStudy {
   };
 }
 
+export interface ArticleSection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  /** Numbered steps; rendered as an ordered list. */
+  steps?: string[];
+  subsections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+}
+
 export interface BlogArticle {
   id: string;
   slug: string;
   title: string;
   summary: string;
-  category: "conversion" | "speed" | "apps" | "ux";
+  category: "conversion" | "speed" | "apps" | "ux" | "ai";
   readTime: string;
+  /** Intro paragraphs, shown before the sections. */
   content: string[];
   checklist?: string[];
+  /** SEO <title>; falls back to `${title} | TwoClicks`. Aim for 50-60 characters. */
+  metaTitle?: string;
+  /** SEO meta description; falls back to summary. Aim for 140-160 characters. */
+  metaDescription?: string;
+  primaryKeyword?: string;
+  keywords?: string[];
+  /** ISO date, e.g. "2026-11-28". */
+  datePublished?: string;
+  dateModified?: string;
+  author?: string;
+  /** Short direct answer shown at the top: what AI assistants and featured snippets quote. */
+  keyTakeaways?: string[];
+  sections?: ArticleSection[];
+  faqs?: { question: string; answer: string }[];
+  sources?: { title: string; url: string }[];
+  relatedSlugs?: string[];
 }
 
 export interface Service {
