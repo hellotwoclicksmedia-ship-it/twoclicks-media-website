@@ -44,7 +44,7 @@
   --chart-4: 35 75% 55%;
   --chart-5: 195 75% 45%;
   --font-sans: Inter, sans-serif;
-  --font-serif: Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 8% / 0.00);

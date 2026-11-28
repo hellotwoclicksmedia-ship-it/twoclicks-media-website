@@ -79,6 +79,10 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "8x+", label: "growth in AI chatbot referral sessions to Shopify stores, year over year (Q1 2026)", source: "Shopify" },
+      { value: "Up to 40%", label: "visibility lift in AI answers from GEO techniques like citations and statistics", source: "Aggarwal et al., KDD 2024" },
+    ],
     keyTakeaways: [
       "AI assistants recommend products they can read, verify and compare. If a crawler cannot fetch your pages or your product data is vague, you will not be named.",
       "Start with access: make sure OAI-SearchBot, PerplexityBot and Googlebot can crawl your store and that product pages render real text in the HTML.",
@@ -242,6 +246,10 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "20+", label: "retailers and payment companies endorsing the Universal Commerce Protocol at launch", source: "Shopify / Google, Jan 2026" },
+      { value: "2", label: "open protocols for agent checkout: UCP (Shopify + Google) and ACP (OpenAI + Stripe)" },
+    ],
     keyTakeaways: [
       "Agentic commerce means AI agents that research, compare and complete purchases for a shopper, often without the shopper visiting your site.",
       "Two open protocols matter: the Universal Commerce Protocol (UCP), co-developed by Shopify and Google, and the Agentic Commerce Protocol (ACP), co-developed by OpenAI and Stripe.",
@@ -376,6 +384,10 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "3.4%", label: "average desktop conversion rate", source: "Contentsquare 2026, via Shopify" },
+      { value: "2.0%", label: "average mobile conversion rate", source: "Contentsquare 2026, via Shopify" },
+    ],
     keyTakeaways: [
       "AI is best at speed: summarising research, generating test ideas and variants, and analysing behaviour data faster than a human team.",
       "AI is weakest at judgement: deciding what matters for your customers, and knowing when a 'winning' test is noise.",
@@ -522,6 +534,10 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "Up to 40%", label: "visibility lift in generative engine answers from GEO methods", source: "Aggarwal et al., KDD 2024" },
+      { value: "8x+", label: "growth in AI referral sessions to Shopify stores, year over year", source: "Shopify, Q1 2026" },
+    ],
     keyTakeaways: [
       "SEO aims for a ranked link and a click. GEO aims for your brand or product to be named and cited inside an AI-generated answer.",
       "Around 80% of the work overlaps: crawlable pages, structured data, helpful content and authority.",
@@ -640,6 +656,11 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "~1.4%", label: "median Shopify store conversion rate", source: "Littledata, via Red Stag Fulfillment" },
+      { value: "3.4%", label: "average desktop conversion rate", source: "Contentsquare 2026" },
+      { value: "2.0%", label: "average mobile conversion rate", source: "Contentsquare 2026" },
+    ],
     keyTakeaways: [
       "There is no single 'average Shopify conversion rate'. Credible datasets put the typical store somewhere between roughly 1.4% and 3%, depending on how conversion is measured.",
       "Desktop usually converts better than mobile: Contentsquare's 2026 report puts desktop around 3.4% and mobile around 2.0%.",
