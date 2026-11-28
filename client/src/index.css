@@ -267,3 +267,92 @@
     }
   }
 }
+
+/* Long-form article typography (Medium/Substack-style reading column).
+   Element selectors are wrapped in :where() so Tailwind utility classes on those elements still win. */
+@layer components {
+  .article-body {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    line-height: 1.8;
+    color: hsl(var(--foreground) / 0.86);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 640px) {
+    .article-body {
+      font-size: 1.25rem;
+    }
+  }
+  .article-body :where(p) {
+    margin: 0 0 1.55em;
+  }
+  .article-body :where(h2) {
+    font-family: var(--font-sans);
+    font-size: 1.625rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: hsl(var(--foreground));
+    margin: 2.2em 0 0.75em;
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 640px) {
+    .article-body :where(h2) {
+      font-size: 1.875rem;
+    }
+  }
+  .article-body :where(h3) {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: hsl(var(--foreground));
+    margin: 1.8em 0 0.6em;
+  }
+  .article-body :where(ul, ol) {
+    margin: 0 0 1.55em;
+    padding-left: 1.3em;
+  }
+  .article-body :where(ul) {
+    list-style: disc;
+  }
+  .article-body :where(ol) {
+    list-style: decimal;
+  }
+  .article-body :where(li) {
+    margin: 0.55em 0;
+    padding-left: 0.35em;
+  }
+  .article-body :where(li)::marker {
+    color: hsl(var(--primary));
+    font-weight: 600;
+  }
+  .article-body :where(a) {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--primary));
+    text-underline-offset: 3px;
+  }
+  .article-body :where(ul.plain, ol.plain) {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  .article-body :where(ul.plain > li, ol.plain > li) {
+    padding-left: 0;
+    margin: 0;
+  }
+  .article-body :where(a.plain) {
+    text-decoration: none;
+  }
+  /* Boxes inside an article (takeaways, stats, contents, author card) opt out of body spacing. */
+  .article-body :where(.not-prose p) {
+    margin: 0;
+  }
+  .article-body :where(.lead) {
+    font-size: 1.15em;
+    line-height: 1.7;
+    color: hsl(var(--foreground) / 0.92);
+  }
+}
