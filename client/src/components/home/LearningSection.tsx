@@ -20,12 +20,14 @@ export function LearningSection() {
             <CardHeader className="p-4">
               <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
                 <BookOpen className="h-3 w-3" />
-                <span className="capitalize">{article.category}</span>
+                <span className="capitalize">{article.category === "ai" ? "AI Commerce" : article.category}</span>
                 <span>·</span>
                 <span>{article.readTime}</span>
               </div>
               <CardTitle className="text-sm leading-snug line-clamp-2">
-                {article.title}
+                <Link href={`/learning/${article.slug}`} className="hover:text-primary transition-colors">
+                  {article.title}
+                </Link>
               </CardTitle>
               <CardDescription className="text-xs leading-relaxed line-clamp-2">
                 {article.summary}

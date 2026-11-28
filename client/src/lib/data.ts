@@ -1,4 +1,6 @@
 import type { CaseStudy, BlogArticle, Service } from "@shared/schema";
+import { aiArticlesPart1 } from "./articles-ai-1";
+import { aiArticlesPart2 } from "./articles-ai-2";
 
 export const services: Service[] = [
   {
@@ -119,11 +121,13 @@ export const caseStudies: CaseStudy[] = [
   }
 ];
 
-export const blogArticles: BlogArticle[] = [
+const coreArticles: BlogArticle[] = [
   {
     id: "1",
     slug: "why-shopify-conversion-rate-low",
+    relatedSlugs: ["shopify-conversion-rate-benchmarks-2026", "ai-conversion-rate-optimization-shopify", "cro-experiments-increase-revenue"],
     title: "Why your Shopify conversion rate is low (and how to fix it)",
+    metaTitle: "Why Your Shopify Conversion Rate Is Low (and How to Fix It)",
     summary: "The most common conversion killers we see across DTC stores and practical fixes you can implement today.",
     category: "conversion",
     readTime: "8 min read",
@@ -145,6 +149,7 @@ export const blogArticles: BlogArticle[] = [
   {
     id: "2",
     slug: "shopify-apps-improve-conversion",
+    relatedSlugs: ["best-ai-tools-for-shopify", "speed-optimization-checklist", "shopify-sidekick-for-cro"],
     title: "Which Shopify apps actually improve conversion",
     summary: "Not all apps are created equal. Here's what actually moves the needle vs what just slows your store.",
     category: "apps",
@@ -167,6 +172,7 @@ export const blogArticles: BlogArticle[] = [
   {
     id: "3",
     slug: "speed-optimization-checklist",
+    relatedSlugs: ["shopify-apps-improve-conversion", "is-your-shopify-store-invisible-to-ai-checklist", "why-shopify-conversion-rate-low"],
     title: "Speed optimisation checklist for DTC founders",
     summary: "A practical guide to improving your store's load time without technical expertise.",
     category: "speed",
@@ -190,6 +196,7 @@ export const blogArticles: BlogArticle[] = [
   {
     id: "4",
     slug: "cro-experiments-increase-revenue",
+    relatedSlugs: ["ai-conversion-rate-optimization-shopify", "ai-personalization-shopify-playbook", "why-shopify-conversion-rate-low"],
     title: "CRO experiments that consistently increase revenue",
     summary: "Proven A/B tests and optimizations that deliver results across different product categories.",
     category: "ux",
@@ -210,6 +217,10 @@ export const blogArticles: BlogArticle[] = [
     ]
   }
 ];
+
+// AI x ecommerce articles first (newest), then the core CRO articles.
+export const blogArticles: BlogArticle[] = [...aiArticlesPart1, ...aiArticlesPart2, ...coreArticles];
+
 
 export const retainerTiers = [
   {
