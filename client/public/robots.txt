@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://twoclicksmedia.com/sitemap.xml
+# AI search and assistant crawlers are welcome: we want to be cited in AI answers.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.twoclicksmedia.com/sitemap.xml

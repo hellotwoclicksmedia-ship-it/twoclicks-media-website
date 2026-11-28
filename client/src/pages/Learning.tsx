@@ -11,6 +11,7 @@ import { useDocumentTitle } from "@/hooks/use-document-title";
 
 const categories = [
   { id: "all", label: "All" },
+  { id: "ai", label: "AI Commerce" },
   { id: "conversion", label: "Conversion" },
   { id: "speed", label: "Speed" },
   { id: "apps", label: "Apps" },
@@ -21,8 +22,8 @@ export default function Learning() {
   const [activeCategory, setActiveCategory] = useState("all");
 
   useDocumentTitle(
-    "Learning Hub - Shopify CRO Insights | TwoClicks",
-    "Learn how high-converting Shopify stores are built. Frameworks, CRO insights, and practical advice for DTC founders."
+    "Shopify CRO & AI Commerce Blog | TwoClicks Learning Hub",
+    "Guides on Shopify conversion rate optimisation, AI search (GEO), agentic commerce and AI tools for DTC founders. Practical frameworks from a Shopify CRO agency."
   );
 
   const filteredArticles = activeCategory === "all"
@@ -62,8 +63,8 @@ export default function Learning() {
             <Card key={article.id} className="hover-elevate" data-testid={`card-article-${article.id}`}>
               <CardHeader>
                 <div className="flex items-center gap-2 mb-2">
-                  <Badge variant="secondary" className="capitalize">
-                    {article.category}
+                  <Badge variant="secondary">
+                    {categories.find((c) => c.id === article.category)?.label ?? article.category}
                   </Badge>
                   <span className="text-xs text-muted-foreground">{article.readTime}</span>
                 </div>

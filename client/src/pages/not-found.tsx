@@ -8,7 +8,8 @@ import { useDocumentTitle } from "@/hooks/use-document-title";
 export default function NotFound() {
   useDocumentTitle(
     "Page Not Found | TwoClicks",
-    "The page you're looking for doesn't exist. Return to our homepage or contact us for help."
+    "The page you're looking for doesn't exist. Return to our homepage or contact us for help.",
+    { noindex: true }
   );
 
   return (

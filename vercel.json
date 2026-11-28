@@ -1,18 +1,81 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build:static",
   "outputDirectory": "dist/public",
   "redirects": [
     {
       "source": "/product-portfolio",
       "destination": "/product-portfolio/",
       "permanent": false
+    },
+    {
+      "source": "/learning/checkout-optimization",
+      "destination": "/learning/why-shopify-conversion-rate-low",
+      "permanent": true
+    },
+    {
+      "source": "/learning/mobile-speed",
+      "destination": "/learning/speed-optimization-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/learning/app-stack",
+      "destination": "/learning/shopify-apps-improve-conversion",
+      "permanent": true
+    },
+    {
+      "source": "/learning/product-page-ux",
+      "destination": "/learning/cro-experiments-increase-revenue",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/retainers",
+      "destination": "/retainers/index.html"
+    },
+    {
+      "source": "/audit",
+      "destination": "/audit/index.html"
+    },
+    {
+      "source": "/learning",
+      "destination": "/learning/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/learning/:slug",
+      "destination": "/learning/:slug/index.html"
     }
   ]
 }

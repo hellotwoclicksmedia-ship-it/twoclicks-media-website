@@ -11,11 +11,13 @@ import { IdealClientSection } from "@/components/home/IdealClientSection";
 import { LearningSection } from "@/components/home/LearningSection";
 import { FinalCTASection } from "@/components/home/FinalCTASection";
 import { useDocumentTitle } from "@/hooks/use-document-title";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export default function Home() {
   useDocumentTitle(
     "TwoClicks - Shopify CRO & Conversion Experts for DTC Founders",
-    "Conversion-first Shopify support for ambitious DTC founders. Fractional Shopify product & CRO partners with high-touch retainers and measurable revenue lifts."
+    "Conversion-first Shopify support for ambitious DTC founders. Fractional Shopify product & CRO partners with high-touch retainers and measurable revenue lifts.",
+    { jsonLd: [organizationJsonLd, websiteJsonLd] }
   );
 
   return (
