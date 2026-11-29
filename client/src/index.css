@@ -346,6 +346,23 @@
   .article-body :where(a.plain) {
     text-decoration: none;
   }
+  .article-body :where(strong) {
+    font-weight: 650;
+    color: hsl(var(--foreground));
+  }
+  .article-body :where(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.35em;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+  .article-body :where(pre code) {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
   /* Boxes inside an article (takeaways, stats, contents, author card) opt out of body spacing. */
   .article-body :where(.not-prose p) {
     margin: 0;
@@ -354,5 +371,36 @@
     font-size: 1.15em;
     line-height: 1.7;
     color: hsl(var(--foreground) / 0.92);
+  }
+}
+
+/* "Print or save as PDF" on a checklist: print only the checklist, black on white. */
+@media print {
+  body.print-checklist {
+    background: #fff !important;
+  }
+  body.print-checklist * {
+    visibility: hidden !important;
+  }
+  body.print-checklist #checklist-print,
+  body.print-checklist #checklist-print * {
+    visibility: visible !important;
+    color: #000 !important;
+  }
+  body.print-checklist #checklist-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 24px;
+    background: #fff !important;
+    font-size: 12pt;
+  }
+  body.print-checklist #checklist-print code {
+    background: #eee !important;
+  }
+  body.print-checklist #checklist-print .no-print,
+  .no-print {
+    display: none !important;
   }
 }

@@ -15,6 +15,8 @@ export interface SeoMeta {
   path: string;
   type?: "website" | "article";
   image?: string;
+  /** Open Graph / Twitter description, when it should differ from the meta description. */
+  socialDescription?: string;
   noindex?: boolean;
   jsonLd?: JsonLd[];
 }
@@ -34,7 +36,7 @@ export const organizationJsonLd: JsonLd = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.png`,
   description:
-    "Shopify conversion rate optimisation (CRO) agency and fractional Shopify product team for DTC founders.",
+    "Shopify conversion rate optimization (CRO) agency and fractional Shopify product team for DTC founders.",
   areaServed: "Worldwide",
   knowsAbout: [
     "Shopify",
@@ -103,6 +105,7 @@ export function renderHeadTags(meta: SeoMeta): string {
   const url = canonicalUrl(meta.path);
   const image = escapeAttr(meta.image ?? DEFAULT_OG_IMAGE);
   const type = meta.type ?? "website";
+  const social = meta.socialDescription ?? meta.description;
   const tags = [
     `<title>${escapeText(meta.title)}</title>`,
     `<meta name="description" content="${escapeAttr(meta.description)}" />`,
@@ -113,12 +116,12 @@ export function renderHeadTags(meta: SeoMeta): string {
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:type" content="${type}" />`,
     `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
-    `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
+    `<meta property="og:description" content="${escapeAttr(social)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
-    `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
+    `<meta name="twitter:description" content="${escapeAttr(social)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     ...(meta.jsonLd ?? []).map(
       (d) => `<script type="application/ld+json" data-seo>${serializeJsonLd(d)}</script>`,
@@ -169,11 +172,12 @@ export function applySeoToDocument(meta: SeoMeta) {
   }
   upsertMeta('meta[property="og:type"]', { property: "og:type", content: meta.type ?? "website" });
   upsertMeta('meta[property="og:title"]', { property: "og:title", content: meta.title });
-  upsertMeta('meta[property="og:description"]', { property: "og:description", content: meta.description });
+  const social = meta.socialDescription ?? meta.description;
+  upsertMeta('meta[property="og:description"]', { property: "og:description", content: social });
   upsertMeta('meta[property="og:url"]', { property: "og:url", content: url });
   upsertMeta('meta[property="og:image"]', { property: "og:image", content: image });
   upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: meta.title });
-  upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: meta.description });
+  upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: social });
 
   document.head.querySelectorAll("script[data-seo]").forEach((el) => el.remove());
   for (const data of meta.jsonLd ?? []) {

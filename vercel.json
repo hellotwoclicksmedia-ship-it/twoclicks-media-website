@@ -15,7 +15,7 @@
     },
     {
       "source": "/learning/mobile-speed",
-      "destination": "/learning/speed-optimization-checklist",
+      "destination": "/learning/shopify-speed-optimization-checklist",
       "permanent": true
     },
     {
@@ -26,6 +26,11 @@
     {
       "source": "/learning/product-page-ux",
       "destination": "/learning/cro-experiments-increase-revenue",
+      "permanent": true
+    },
+    {
+      "source": "/learning/speed-optimization-checklist",
+      "destination": "/learning/shopify-speed-optimization-checklist",
       "permanent": true
     }
   ],

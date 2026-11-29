@@ -100,12 +100,12 @@ export const covers: Record<string, CoverPhoto> = {
     username: "rami_alzayat",
     photoPage: "https://unsplash.com/photos/silver-android-smartphone-w33-zg-dNL4",
   },
-  "speed-optimization-checklist": {
-    raw: "https://images.unsplash.com/photo-1501290301209-7a0323622985?ixid=M3wxMTQ3NjI0fDB8MXxzZWFyY2h8M3x8bGlnaHQlMjB0cmFpbHMlMjBsb25nJTIwZXhwb3N1cmV8ZW58MXwwfHx8MTc5NTg5NDk1NXww&ixlib=rb-4.1.0",
-    alt: "Light trails from traffic on a curving highway at night",
-    photographer: "Robin Pierre",
-    username: "robinpierre",
-    photoPage: "https://unsplash.com/photos/high-angle-photography-of-road-at-nighttime-dPgPoiUIiXk",
+  "shopify-speed-optimization-checklist": {
+    raw: "https://images.unsplash.com/photo-1517940322679-2b003a168fd2?ixid=M3wxMTQ3NjI0fDB8MXxhbGx8fHx8fHx8fHwxNzk1OTQ4OTk4fA&ixlib=rb-4.1.0",
+    alt: "Shopper leaning on a table, waiting for a page to load on her phone",
+    photographer: "Kev Costello",
+    username: "kevcostello",
+    photoPage: "https://unsplash.com/photos/woman-leaning-on-white-wooden-table-while-holding-black-android-smartphone-w3jVXGkYZCw",
   },
   "cro-experiments-increase-revenue": {
     raw: "https://images.unsplash.com/photo-1720581008323-9a43cc94c913?ixid=M3wxMTQ3NjI0fDB8MXxzZWFyY2h8MXx8dHdvJTIwcGF0aHMlMjBzcGxpdCUyMHJvYWR8ZW58MXwwfHx8MTc5NTg5NDk1NXww&ixlib=rb-4.1.0",
@@ -120,7 +120,7 @@ export function getCover(slug: string): CoverPhoto | undefined {
   return covers[slug];
 }
 
-/** A cropped, CDN-optimised URL for a cover at the given size (keeps the ixid parameter). */
+/** A cropped, CDN-optimized URL for a cover at the given size (keeps the ixid parameter). */
 export function coverUrl(cover: CoverPhoto, width: number, height: number, format: "auto" | "jpg" = "auto"): string {
   const fmt = format === "jpg" ? "fm=jpg" : "auto=format";
   return `${cover.raw}&w=${width}&h=${height}&fit=crop&crop=entropy&${fmt}&q=75`;
