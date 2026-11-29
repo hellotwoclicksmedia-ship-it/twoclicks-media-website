@@ -44,9 +44,9 @@ export const coreArticles: BlogArticle[] = [
     dateModified: UPDATED,
     author: AUTHOR,
     stats: [
-      { value: "~70%", label: "average online cart abandonment rate across dozens of studies", source: "Baymard Institute", sourceUrl: URL.baymard },
-      { value: "3.4%", label: "average desktop conversion rate", source: "Contentsquare 2026, via Shopify", sourceUrl: URL.contentsquare },
-      { value: "2.0%", label: "average mobile conversion rate", source: "Contentsquare 2026, via Shopify", sourceUrl: URL.contentsquare },
+      { value: "~70%", label: "average online cart abandonment rate across dozens of studies", source: "Baymard Institute", sourceUrl: "https://baymard.com/blog/cart-abandonment-rate-statistics" },
+      { value: "35%", label: "potential conversion lift for large ecommerce sites from better checkout design", source: "Baymard Institute", sourceUrl: "https://baymard.com/research/checkout-usability" },
+      { value: "270%", label: "higher purchase likelihood for a product with five reviews vs none", source: "Spiegel Research Center", sourceUrl: "https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" },
     ],
     keyTakeaways: [
       "Before fixing anything, confirm the problem: compare conversion by device and traffic source, not one blended number.",
@@ -96,14 +96,14 @@ export const coreArticles: BlogArticle[] = [
       {
         heading: "2. Your product pages don't answer buying questions",
         paragraphs: [
-          "The product page is where most purchase decisions are made, and where we usually find the biggest leaks. Shoppers can't touch the product, so the page has to answer every question a good shop assistant would: what it's made of, how it fits, how it works, what's included and who it's for.",
+          "The product page is where most purchase decisions are made, and where we usually find the biggest leaks. Shoppers can't touch the product, so the page has to answer every question a good shop assistant would: what it's made of, how it fits, how it works, what's included and who it's for. In Salsify's 2024 research, [42% of shoppers said bad titles and descriptions are enough to make them abandon their cart](https://www.salsify.com/blog/consumer-behavior-why-shoppers-arent-buying).",
           "The fix: put the key facts in scannable text near the top, add sizing or usage guidance, show the product in use, and answer real customer questions in a short FAQ. The same structure also helps AI assistants recommend you, as we explain in [how to write product pages AI assistants cite](/learning/shopify-product-pages-ai-assistants-cite).",
         ],
       },
       {
         heading: "3. There isn't enough trust",
         paragraphs: [
-          "New visitors don't know you. Before they hand over their card details they look for evidence that other people bought and were happy, and that they'll be looked after if something goes wrong.",
+          "New visitors don't know you. Before they hand over their card details they look for evidence that other people bought and were happy, and that they'll be looked after if something goes wrong. Reviews are the strongest of these signals: Northwestern's Spiegel Research Center found a product with five reviews is [270% more likely to be purchased](https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales) than one with none.",
         ],
         bullets: [
           "Reviews, ideally with photos, close to the add-to-cart button rather than buried at the bottom of the page.",
@@ -122,7 +122,7 @@ export const coreArticles: BlogArticle[] = [
       {
         heading: "5. Your mobile experience is slow or clumsy",
         paragraphs: [
-          "Most Shopify traffic is mobile, and mobile is where conversion is lowest. Slow pages, layout that jumps around while loading, tiny tap targets and pop-ups that cover the screen all cost sales.",
+          "Most Shopify traffic is mobile, and mobile is where conversion is lowest. Slow pages, layout that jumps around while loading, tiny tap targets and pop-ups that cover the screen all cost sales. Speed alone matters: in a Deloitte study for Google, a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions](https://web.dev/case-studies/milliseconds-make-millions).",
           "The fix: test your top pages on a real phone over a mobile connection, check your Core Web Vitals in Shopify's [Web performance reports](" + URL.webPerf + "), and work through our [Shopify speed optimisation checklist](/learning/speed-optimization-checklist).",
         ],
       },
@@ -136,11 +136,11 @@ export const coreArticles: BlogArticle[] = [
       {
         heading: "7. Checkout has unnecessary friction",
         paragraphs: [
-          "By the time shoppers reach checkout they've decided to buy, so every obstacle here is expensive. Forced account creation, long forms, missing payment options and unexpected costs are the usual culprits.",
+          "By the time shoppers reach checkout they've decided to buy, so every obstacle here is expensive. Forced account creation, long forms, missing payment options and unexpected costs are the usual culprits. Baymard Institute estimates the average large ecommerce site could gain [up to a 35% increase in conversion rate](https://baymard.com/research/checkout-usability) through better checkout design alone.",
         ],
         bullets: [
           "Allow guest checkout.",
-          "Offer express payment options such as Shop Pay, Apple Pay and Google Pay.",
+          "Offer express payment options such as Shop Pay, Apple Pay and Google Pay. Shopify says Shop Pay can lift conversion by [up to 50% versus guest checkout](https://www.shopify.com/enterprise/shopify-checkout), based on a study it commissioned.",
           "Keep the discount code field low-key so shoppers don't leave to hunt for codes.",
           "Repeat returns and delivery information near the payment step.",
         ],
@@ -160,6 +160,21 @@ export const coreArticles: BlogArticle[] = [
       },
       {
         heading: "What to fix first",
+        callout: {
+          title: "What a small conversion lift is worth",
+          paragraphs: [
+            "Before you spend more on ads, put a number on the leak. With example numbers:",
+          ],
+          rows: [
+            { label: "Monthly sessions", value: "40,000" },
+            { label: "Conversion rate today", value: "1.5%" },
+            { label: "Average order value", value: "$65" },
+            { label: "Monthly revenue today", value: "$39,000" },
+            { label: "At 1.8% conversion", value: "$46,800" },
+            { label: "Difference", value: "+ $7,800 a month (+ $93,600 a year)" },
+          ],
+          note: "Illustrative. Every extra conversion comes from traffic you've already paid for, so fixing leaks usually pays back faster than buying more traffic.",
+        },
         paragraphs: [
           "Prioritise by impact, confidence and effort. Fixes to high-traffic pages such as product pages, the cart and mobile checkout almost always beat fixes to low-traffic pages, and clear bugs should be fixed straight away rather than tested.",
           "Bigger or riskier changes, like a new product page layout or a different offer structure, are worth A/B testing first. Here are [CRO experiments that consistently increase revenue](/learning/cro-experiments-increase-revenue) to get you started.",
@@ -229,6 +244,11 @@ export const coreArticles: BlogArticle[] = [
     datePublished: PUBLISHED,
     dateModified: UPDATED,
     author: AUTHOR,
+    stats: [
+      { value: "+8.4%", label: "retail conversions associated with a 0.1s faster mobile site", source: "Deloitte for Google", sourceUrl: "https://web.dev/case-studies/milliseconds-make-millions" },
+      { value: "270%", label: "higher purchase likelihood for a product with five reviews vs none", source: "Spiegel Research Center", sourceUrl: "https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" },
+      { value: "$6.77", label: "average revenue per recipient from abandoned cart emails", source: "Klaviyo 2026 benchmarks", sourceUrl: "https://www.klaviyo.com/blog/abandoned-cart-benchmarks" },
+    ],
     keyTakeaways: [
       "Apps only improve conversion when they solve a real problem shoppers have. Most stores need fewer apps, not more.",
       "The categories that usually earn their place: reviews, on-site search and filtering, relevant upsells, email and SMS capture, and analytics and testing tools.",
@@ -237,6 +257,7 @@ export const coreArticles: BlogArticle[] = [
     ],
     content: [
       "The Shopify App Store has thousands of apps, and plenty of them promise to increase conversion. Some genuinely do. Many add weight to your store, conflict with each other and clutter the page, and the net effect is fewer sales, not more.",
+      "Speed is where the hidden cost shows up. In a Deloitte study for Google, a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions and 9.2% higher order values](https://web.dev/case-studies/milliseconds-make-millions), and the 2025 Web Almanac found that [only 48% of mobile sites pass Google's Core Web Vitals](https://almanac.httparchive.org/en/2025/performance). Every app you add pushes in the wrong direction unless it earns its place.",
       "We audit the app stack on almost every store we work with. Here's what we've learned about which categories reliably earn their place, which usually don't, and how to tell the difference on your own store.",
     ],
     sections: [
@@ -253,7 +274,7 @@ export const coreArticles: BlogArticle[] = [
           {
             heading: "Reviews and user-generated content",
             paragraphs: [
-              "Reviews are one of the most reliable conversion drivers because they answer the question every new visitor has: did people like this? Use one well-configured reviews app, show ratings on collection pages, place reviews near the add-to-cart button, and encourage photo reviews. Make sure review text renders in the page HTML, which also helps search engines and [AI assistants recommend your products](/learning/get-shopify-products-recommended-by-chatgpt).",
+              "Reviews are one of the most reliable conversion drivers because they answer the question every new visitor has: did people like this? Use one well-configured reviews app, show ratings on collection pages, place reviews near the add-to-cart button, and encourage photo reviews. Make sure review text renders in the page HTML, which also helps search engines and [AI assistants recommend your products](/learning/get-shopify-products-recommended-by-chatgpt). Spiegel Research Center found that [most of the lift comes from a product's first five reviews](https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales), so getting every product to five reviews is often worth more than piling more onto your best seller.",
             ],
           },
           {
@@ -271,7 +292,7 @@ export const coreArticles: BlogArticle[] = [
           {
             heading: "Email and SMS capture",
             paragraphs: [
-              "A well-timed sign-up offer turns visitors who aren't ready to buy into subscribers you can win later. One tasteful pop-up with a clear value exchange works far better than several competing ones.",
+              "A well-timed sign-up offer turns visitors who aren't ready to buy into subscribers you can win later. One tasteful pop-up with a clear value exchange works far better than several competing ones. The flows behind it pay: Klaviyo's 2026 benchmarks put abandoned cart emails at [$6.77 in revenue per recipient on average](https://www.klaviyo.com/blog/abandoned-cart-benchmarks).",
             ],
           },
           {
@@ -305,6 +326,19 @@ export const coreArticles: BlogArticle[] = [
       },
       {
         heading: "How to test whether an app is worth it",
+        callout: {
+          title: "The break-even test",
+          paragraphs: [
+            "Judge every paid app on margin, not revenue. With example numbers:",
+          ],
+          rows: [
+            { label: "App cost per month", value: "$150" },
+            { label: "Average order value", value: "$50" },
+            { label: "Contribution margin", value: "50% (≈ $25 per order)" },
+            { label: "Extra orders needed to break even", value: "6 a month" },
+          ],
+          note: "Illustrative. Add the cost of any speed it takes away, and measure the extra orders with a test, not the app's own dashboard.",
+        },
         paragraphs: [
           "For apps that change what shoppers see, such as upsells, badges or pop-ups, the best evidence is a test: show the app to half your traffic and compare conversion rate and revenue per visitor with the other half. Many app dashboards report impressive 'attributed revenue', but attributed revenue isn't the same as extra revenue, because some of those shoppers would have bought anyway.",
           "If you can't run an A/B test, compare a few weeks with and without the app, adjusting for seasonality and promotions. It's less reliable, but still better than trusting the vendor's dashboard. Our guide to [CRO experiments](/learning/cro-experiments-increase-revenue) covers how to set tests up properly.",
@@ -391,9 +425,9 @@ export const coreArticles: BlogArticle[] = [
     dateModified: UPDATED,
     author: AUTHOR,
     stats: [
-      { value: "≤ 2.5s", label: "Largest Contentful Paint (LCP) for a good experience", source: "web.dev", sourceUrl: URL.cwvThresholds },
-      { value: "≤ 200ms", label: "Interaction to Next Paint (INP) for a good experience", source: "web.dev", sourceUrl: URL.cwvThresholds },
-      { value: "≤ 0.1", label: "Cumulative Layout Shift (CLS) for a good experience", source: "web.dev", sourceUrl: URL.cwvThresholds },
+      { value: "+8.4%", label: "retail conversions associated with a 0.1s faster mobile site", source: "Deloitte for Google", sourceUrl: "https://web.dev/case-studies/milliseconds-make-millions" },
+      { value: "48%", label: "of mobile sites pass all three Core Web Vitals", source: "Web Almanac 2025", sourceUrl: "https://almanac.httparchive.org/en/2025/performance" },
+      { value: "62%", label: "of mobile pages have a good LCP, the weakest Core Web Vital", source: "Web Almanac 2025", sourceUrl: "https://almanac.httparchive.org/en/2025/performance" },
     ],
     keyTakeaways: [
       "Measure first: Shopify's Web performance reports show real-visitor Core Web Vitals, and PageSpeed Insights pinpoints specific problems.",
@@ -402,7 +436,8 @@ export const coreArticles: BlogArticle[] = [
       "Speed work is never one-and-done. Re-check after every new app, theme change or campaign.",
     ],
     content: [
-      "Page speed directly affects conversion. Slow pages lose impatient mobile shoppers before they ever see your product, and a page that jumps around while it loads makes people tap the wrong thing. Speed also feeds into search: Core Web Vitals are part of [Google's page experience signals](" + URL.pageExperience + ").",
+      "Page speed directly affects conversion. Slow pages lose impatient mobile shoppers before they ever see your product, and a page that jumps around while it loads makes people tap the wrong thing. In a Deloitte study for Google covering 37 brands, a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions and 9.2% higher average order values](https://web.dev/case-studies/milliseconds-make-millions).",
+      "Speed also feeds into search, because Core Web Vitals are part of [Google's page experience signals](https://developers.google.com/search/docs/appearance/page-experience). And most of the web still falls short: the 2025 Web Almanac found that [only 48% of mobile sites pass all three Core Web Vitals](https://almanac.httparchive.org/en/2025/performance).",
       "The good news is that most Shopify speed problems come from a short list of causes, and you can fix many of them without touching code. Work through this checklist in order.",
     ],
     sections: [
@@ -413,11 +448,15 @@ export const coreArticles: BlogArticle[] = [
           "Then run [PageSpeed Insights](" + URL.psi + ") on your homepage, a collection page and your best-selling product page. It shows field data from real Chrome users where available, plus a lab test with specific recommendations.",
           "Google defines a 'good' score for each Core Web Vital, measured at the 75th percentile of page visits ([here's how the thresholds were set](" + URL.cwvThresholds + ")):",
         ],
-        bullets: [
-          "Largest Contentful Paint (LCP): how quickly the main content, usually the hero or product image, appears. Good is 2.5 seconds or less.",
-          "Interaction to Next Paint (INP): how quickly the page responds when someone taps or clicks. Good is 200 milliseconds or less.",
-          "Cumulative Layout Shift (CLS): how much the layout jumps around while loading. Good is 0.1 or less.",
-        ],
+        table: {
+          caption: "Thresholds from [web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds), measured at the 75th percentile of page visits.",
+          headers: ["Metric", "What it measures", "Good", "Poor"],
+          rows: [
+            ["Largest Contentful Paint (LCP)", "How quickly the main content, usually the hero or product image, appears", "≤ 2.5 s", "> 4 s"],
+            ["Interaction to Next Paint (INP)", "How quickly the page responds to taps and clicks", "≤ 200 ms", "> 500 ms"],
+            ["Cumulative Layout Shift (CLS)", "How much the layout jumps around while loading", "≤ 0.1", "> 0.25"],
+          ],
+        },
       },
       {
         heading: "Step 2: Audit your apps and third-party scripts",
@@ -477,6 +516,18 @@ export const coreArticles: BlogArticle[] = [
       },
       {
         heading: "Step 7: Keep it fast",
+        callout: {
+          title: "What faster pages could be worth",
+          paragraphs: [
+            "Using the Deloitte figure as a rough guide, with example numbers:",
+          ],
+          rows: [
+            { label: "Monthly online revenue", value: "$80,000" },
+            { label: "Conversion lift associated with 0.1s faster mobile pages", value: "8.4%" },
+            { label: "Potential extra revenue", value: "≈ $6,700 a month" },
+          ],
+          note: "Illustrative. The Deloitte figure is a correlation across 37 brands, not a guarantee, and it required faster pages across the whole journey. Measure your own before-and-after results.",
+        },
         paragraphs: [
           "Speed is one of several things that drag conversion down. For the full picture, see [why your Shopify conversion rate is low](/learning/why-shopify-conversion-rate-low). To keep the gains you've made:",
         ],
@@ -551,6 +602,11 @@ export const coreArticles: BlogArticle[] = [
     datePublished: PUBLISHED,
     dateModified: UPDATED,
     author: AUTHOR,
+    stats: [
+      { value: "~10%", label: "of experiments produce results that improve the bottom line", source: "Stefan Thomke, Harvard Business School", sourceUrl: "https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization" },
+      { value: "35%", label: "potential conversion lift for large ecommerce sites from better checkout design", source: "Baymard Institute", sourceUrl: "https://baymard.com/research/checkout-usability" },
+      { value: "270%", label: "higher purchase likelihood for a product with five reviews vs none", source: "Spiegel Research Center", sourceUrl: "https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" },
+    ],
     keyTakeaways: [
       "The most reliable experiments fix a real problem you've seen in your own research, not ideas copied from a list.",
       "Product pages, the cart and mobile checkout are usually where tests pay off most, because that's where buying decisions happen.",
@@ -559,6 +615,7 @@ export const coreArticles: BlogArticle[] = [
     ],
     content: [
       "No experiment works on every store. But some changes win far more often than others, because they fix problems shoppers run into almost everywhere: unanswered questions, hidden costs, weak proof and friction on mobile.",
+      "That matters because most tests lose. Harvard Business School's Stefan Thomke has found that [only about 10% of experiments produce results that improve the bottom line](https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization). Starting from proven problem areas raises your hit rate: in checkout alone, Baymard estimates large sites could gain [up to 35% in conversion rate](https://baymard.com/research/checkout-usability) from better design.",
       "Below are twelve experiments we come back to again and again, grouped by where they happen in the funnel. Treat them as starting points and validate each one against your own data, because the best test ideas always come from [research on your own store](/learning/ai-conversion-rate-optimization-shopify).",
     ],
     sections: [
@@ -574,7 +631,7 @@ export const coreArticles: BlogArticle[] = [
           {
             heading: "2. Move reviews closer to the buy button",
             paragraphs: [
-              "Show the star rating and review count next to the product title, and a few highlighted reviews near the add-to-cart button, instead of only at the bottom of the page.",
+              "Show the star rating and review count next to the product title, and a few highlighted reviews near the add-to-cart button, instead of only at the bottom of the page. Reviews are one of the strongest proof points you have: Spiegel Research Center found a product with five reviews is [270% more likely to be purchased](https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales) than one with none.",
             ],
           },
           {
@@ -638,7 +695,7 @@ export const coreArticles: BlogArticle[] = [
           {
             heading: "11. Express checkout buttons earlier",
             paragraphs: [
-              "Test showing express payment buttons such as Shop Pay, Apple Pay and Google Pay on the product page or in the cart, so returning shoppers can skip steps.",
+              "Test showing express payment buttons such as Shop Pay, Apple Pay and Google Pay on the product page or in the cart, so returning shoppers can skip steps. Shopify says Shop Pay can lift conversion by [up to 50% versus guest checkout](https://www.shopify.com/enterprise/shopify-checkout), based on a study it commissioned, so it's worth testing how early you show it.",
             ],
           },
         ],
@@ -656,6 +713,18 @@ export const coreArticles: BlogArticle[] = [
       },
       {
         heading: "How to run tests you can trust",
+        callout: {
+          title: "Why revenue per visitor beats conversion rate",
+          paragraphs: [
+            "A discount test can 'win' on conversion and still lose you money. With example numbers:",
+          ],
+          rows: [
+            { label: "Control: conversion × AOV", value: "2.0% × $80 = $1.60 per visitor" },
+            { label: "10% off: conversion × AOV", value: "2.2% × $72 ≈ $1.58 per visitor" },
+            { label: "Result", value: "More orders, less revenue, lower margin" },
+          ],
+          note: "Illustrative. Always judge price and offer tests on revenue per visitor and margin, not conversion rate alone.",
+        },
         steps: [
           "Start with a hypothesis based on evidence: 'Because we saw X, we believe changing Y will improve Z.'",
           "Pick one primary metric up front. For most ecommerce tests, revenue per visitor is the best choice.",

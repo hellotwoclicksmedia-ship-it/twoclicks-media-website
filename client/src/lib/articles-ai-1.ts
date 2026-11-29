@@ -31,8 +31,9 @@ export const aiArticlesPart1: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "8x+", label: "growth in AI chatbot referral sessions to Shopify stores, year over year (Q1 2026)", source: "Shopify", sourceUrl: "https://www.shopify.com/enterprise/blog/ai-search-insights" },
-      { value: "Up to 40%", label: "visibility lift in AI answers from GEO techniques like citations and statistics", source: "Aggarwal et al., KDD 2024", sourceUrl: "https://arxiv.org/abs/2311.09735" },
+      { value: "900M", label: "weekly ChatGPT users (February 2026)", source: "OpenAI, via TechCrunch", sourceUrl: "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" },
+      { value: "11x", label: "growth in Shopify orders attributed to AI search, January to November 2025", source: "Shopify, via TechCrunch", sourceUrl: "https://techcrunch.com/2025/11/04/shopify-says-ai-traffic-is-up-7x-since-january-ai-driven-orders-are-up-11x" },
+      { value: "+31%", label: "higher conversion from AI-referred traffic than other traffic, 2025 US holiday season", source: "Adobe Analytics", sourceUrl: "https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf" },
     ],
     keyTakeaways: [
       "AI assistants recommend products they can read, verify and compare. If a crawler cannot fetch your pages or your product data is vague, you will not be named.",
@@ -41,9 +42,9 @@ export const aiArticlesPart1: BlogArticle[] = [
       "Finally, earn corroboration: reviews, comparisons and third-party mentions are what convince a model to recommend you over a competitor.",
     ],
     content: [
-      "A growing share of shoppers now start with a question instead of a search: 'what's the best running shoe for flat feet under $150?' or 'which collagen powder has no added sugar?'. ChatGPT, Perplexity, Gemini and Google's AI Overviews answer with a short list of named products. If your product is on that list, you get a high-intent visitor. If it isn't, you are invisible for that query.",
-      "This is no longer a niche channel. [Shopify reported](https://www.shopify.com/enterprise/blog/ai-search-insights) that referral sessions from AI chatbots to Shopify storefronts grew more than 8x year-over-year as of Q1 2026, and that AI-referred shoppers convert better than average. And because Google AI Overviews often send traffic that is classified as organic search, the real AI share is likely higher than your analytics show.",
-      "This guide walks through how AI assistants choose which products to recommend, and the exact steps we use with Shopify brands to get products named more often. It is the practice usually called [generative engine optimization, or GEO](/learning/geo-vs-seo-ecommerce).",
+      "If you run a DTC brand, you already know how Google and Meta decide who gets seen. There is now a third gatekeeper. ChatGPT alone reached [900 million weekly users](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users) in February 2026, and when those people ask what to buy, the assistant answers with a short list of named products. If yours is on the list, you get a high-intent visitor. If it isn't, you don't exist for that question.",
+      "The revenue impact is already showing up in Shopify's own numbers. Orders attributed to AI search grew [11x between January and November 2025](https://techcrunch.com/2025/11/04/shopify-says-ai-traffic-is-up-7x-since-january-ai-driven-orders-are-up-11x), and by mid-2026 [AI-driven traffic and orders to Shopify stores had each tripled year over year](https://techcrunch.com/2026/08/05/shopify-says-ai-search-is-driving-more-traffic-and-sales-not-replacing-google/). These shoppers also buy: during the 2025 US holiday season, [Adobe found](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) that traffic from AI tools converted 31% better than other traffic.",
+      "This guide breaks down how AI assistants choose which products to recommend, and the exact steps we use with Shopify brands to get named more often. The practice is usually called [generative engine optimization, or GEO](/learning/geo-vs-seo-ecommerce), and most of it is work you can start this week.",
     ],
     sections: [
       {
@@ -107,7 +108,7 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         heading: "Step 4: Earn corroboration from other sources",
         paragraphs: [
-          "Models are cautious about recommending a product based only on the brand's own claims. They look for agreement across sources. This is the slowest step, and the one most brands skip.",
+          "Models are cautious about recommending a product based only on the brand's own claims. They look for agreement across sources. This is the slowest step, and the one most brands skip. Reviews pull double duty here: Northwestern's Spiegel Research Center found that a product with five reviews is [270% more likely to be purchased](https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales) than one with none, so the same reviews that persuade AI assistants also persuade shoppers.",
         ],
         bullets: [
           "Grow your review volume and make reviews crawlable on the product page, not only inside a widget that loads later.",
@@ -125,6 +126,20 @@ export const aiArticlesPart1: BlogArticle[] = [
       },
       {
         heading: "How to measure whether it's working",
+        callout: {
+          title: "What AI visibility could be worth to you",
+          paragraphs: [
+            "A simple way to size the opportunity for your own store, using example numbers:",
+          ],
+          rows: [
+            { label: "AI-referred sessions per month", value: "1,500" },
+            { label: "Conversion rate on AI traffic", value: "2.5%" },
+            { label: "Average order value", value: "$70" },
+            { label: "Monthly revenue from AI referrals", value: "≈ $2,625" },
+            { label: "If your AI visibility doubles", value: "+ $2,625 a month (≈ $31,500 a year)" },
+          ],
+          note: "Illustrative example. Swap in your own sessions, conversion rate and AOV. AI referrals carry no ad spend, which makes them some of your highest-margin traffic.",
+        },
         bullets: [
           "In Shopify Analytics and GA4, track sessions with referrers such as chatgpt.com, perplexity.ai, gemini.google.com and copilot.microsoft.com.",
           "Keep a fixed list of 20 to 30 buying questions for your category and check monthly whether ChatGPT, Perplexity and Gemini name your brand.",
@@ -197,8 +212,9 @@ export const aiArticlesPart1: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
+      { value: "$1T", label: "US retail revenue agentic commerce could orchestrate by 2030", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants" },
       { value: "20+", label: "retailers and payment companies endorsing the Universal Commerce Protocol at launch", source: "Shopify / Google, Jan 2026", sourceUrl: "https://www.shopify.com/ucp" },
-      { value: "2", label: "open protocols for agent checkout: UCP (Shopify + Google) and ACP (OpenAI + Stripe)" },
+      { value: "3x", label: "year-over-year growth in AI-driven orders to Shopify stores (Q2 2026)", source: "Shopify, via TechCrunch", sourceUrl: "https://techcrunch.com/2026/08/05/shopify-says-ai-search-is-driving-more-traffic-and-sales-not-replacing-google/" },
     ],
     keyTakeaways: [
       "Agentic commerce means AI agents that research, compare and complete purchases for a shopper, often without the shopper visiting your site.",
@@ -207,9 +223,9 @@ export const aiArticlesPart1: BlogArticle[] = [
       "Agents compare on facts. Clear specs, fair shipping and returns, and strong reviews become direct ranking factors.",
     ],
     content: [
-      "For twenty years, ecommerce has been built for humans clicking through pages. Agentic commerce changes the buyer. Instead of a person browsing ten tabs, an AI agent reads product data, compares options against the shopper's criteria and, increasingly, completes the checkout.",
-      "This is moving from demo to reality. In January 2026 Shopify and Google announced the [Universal Commerce Protocol](https://www.shopify.com/ucp), [endorsed by more than 20 retailers and payment companies](https://www.digitalcommerce360.com/2026/01/12/shopify-universal-commerce-protocol-open-standard-agentic-ai/) including Etsy, Wayfair, Target, Walmart and Visa. OpenAI and Stripe launched the Agentic Commerce Protocol in 2025. Shopify now lets merchants reach ChatGPT shoppers through [Agentic Storefronts](https://www.shopify.com/news/ai-commerce-at-scale).",
-      "Here's what all of that means in plain terms, and what a DTC brand on Shopify should actually do about it.",
+      "For twenty years, ecommerce has been built for humans clicking through pages. Agentic commerce changes the buyer. Instead of a person comparing ten tabs, an AI agent reads product data, compares options against the shopper's criteria and, increasingly, completes the checkout.",
+      "The money at stake is large enough that every major platform is moving. McKinsey estimates agentic commerce could orchestrate [up to $1 trillion of US retail revenue by 2030, and $3 trillion to $5 trillion globally](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants). In January 2026 Shopify and Google announced the [Universal Commerce Protocol](https://www.shopify.com/ucp), [endorsed by more than 20 retailers and payment companies](https://www.digitalcommerce360.com/2026/01/12/shopify-universal-commerce-protocol-open-standard-agentic-ai/) including Etsy, Wayfair, Target, Walmart and Visa. OpenAI and Stripe launched the Agentic Commerce Protocol in 2025, and Shopify now lets merchants reach ChatGPT shoppers through [Agentic Storefronts](https://www.shopify.com/news/ai-commerce-at-scale).",
+      "Here's what all of that means in plain terms for a DTC brand on Shopify, and what to do now, before your competitors' catalogs are agent-ready and yours isn't.",
     ],
     sections: [
       {
@@ -221,6 +237,14 @@ export const aiArticlesPart1: BlogArticle[] = [
       },
       {
         heading: "The protocols behind it: UCP and ACP",
+        table: {
+          caption: "Based on Shopify, Google and trade press announcements through 2026. Availability varies by region and plan.",
+          headers: ["Protocol", "Built by", "Where shoppers meet it", "What Shopify merchants need"],
+          rows: [
+            ["UCP", "Shopify and Google, with 20+ endorsers", "Google AI Mode and the Gemini app", "An active Google Merchant Center account and an eligible product feed"],
+            ["ACP", "OpenAI and Stripe", "ChatGPT", "Shopify's Agentic Storefronts, which use your existing catalog"],
+          ],
+        },
         subsections: [
           {
             heading: "Universal Commerce Protocol (UCP)",
@@ -334,8 +358,9 @@ export const aiArticlesPart1: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "3.4%", label: "average desktop conversion rate", source: "Contentsquare 2026, via Shopify", sourceUrl: "https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates" },
-      { value: "2.0%", label: "average mobile conversion rate", source: "Contentsquare 2026, via Shopify", sourceUrl: "https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates" },
+      { value: "~10%", label: "of experiments produce results that improve the bottom line", source: "Stefan Thomke, Harvard Business School", sourceUrl: "https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization" },
+      { value: "35%", label: "potential conversion lift for large ecommerce sites from better checkout design", source: "Baymard Institute", sourceUrl: "https://baymard.com/research/checkout-usability" },
+      { value: "~70%", label: "average online cart abandonment rate", source: "Baymard Institute", sourceUrl: "https://baymard.com/blog/cart-abandonment-rate-statistics" },
     ],
     keyTakeaways: [
       "AI is best at speed: summarising research, generating test ideas and variants, and analysing behaviour data faster than a human team.",
@@ -344,8 +369,9 @@ export const aiArticlesPart1: BlogArticle[] = [
       "Keep the CRO method intact: research, hypothesis, test, measure. AI speeds up each step; it doesn't replace any of them.",
     ],
     content: [
-      "Every CRO tool now has 'AI' on the homepage. Some of it is genuinely useful. A lot of it is the same feature with a new label. For a DTC founder, the question is simple: where does AI actually move conversion rate and revenue, and where is it a distraction?",
-      "We use AI across our own CRO work with Shopify brands. This is our honest breakdown of what works, what doesn't, and how to set up an AI-assisted CRO process without losing rigour.",
+      "Every CRO tool now has 'AI' on the homepage. Some of it is genuinely useful; a lot of it is the same feature with a new label. For a founder, the question is simple: where does AI actually move conversion rate and revenue, and where is it a distraction?",
+      "Start with an uncomfortable fact about optimisation: most ideas don't work. Harvard Business School's Stefan Thomke has found that [only about 10% of experiments produce results that improve the bottom line](https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization). So the biggest gain from AI isn't a magic answer, it's speed: researching faster, testing more ideas, and learning sooner which 10% matter.",
+      "We use AI across our own CRO work with Shopify brands. This is our honest breakdown of what works, what doesn't, and how to set up an AI-assisted process without losing rigour.",
     ],
     sections: [
       {
@@ -401,6 +427,18 @@ export const aiArticlesPart1: BlogArticle[] = [
       },
       {
         heading: "An AI-assisted CRO process that works",
+        callout: {
+          title: "Why testing velocity matters more than any single idea",
+          paragraphs: [
+            "If roughly 1 in 10 experiments produces a real win, the number of wins you find each year depends mostly on how many well-founded tests you run:",
+          ],
+          rows: [
+            { label: "2 tests a month", value: "≈ 2 to 3 wins a year" },
+            { label: "4 tests a month", value: "≈ 5 wins a year" },
+            { label: "6 tests a month", value: "≈ 7 wins a year" },
+          ],
+          note: "Illustrative, assuming a 10% win rate. AI helps most by cutting research and build time, so you can run more good tests.",
+        },
         steps: [
           "Collect qualitative data: reviews, support tickets, post-purchase surveys and session recordings.",
           "Use AI to cluster the data into friction themes, then verify each theme against raw examples.",
@@ -479,8 +517,9 @@ export const aiArticlesPart1: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
+      { value: "8%", label: "of Google visits with an AI summary led to a click on a regular result (vs 15% without one)", source: "Pew Research Center, 2025", sourceUrl: "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" },
+      { value: "15–25%", label: "estimated reduction in organic web traffic from zero-click search", source: "Bain & Company, 2025", sourceUrl: "https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/" },
       { value: "Up to 40%", label: "visibility lift in generative engine answers from GEO methods", source: "Aggarwal et al., KDD 2024", sourceUrl: "https://arxiv.org/abs/2311.09735" },
-      { value: "8x+", label: "growth in AI referral sessions to Shopify stores, year over year", source: "Shopify, Q1 2026", sourceUrl: "https://www.shopify.com/enterprise/blog/ai-search-insights" },
     ],
     keyTakeaways: [
       "SEO aims for a ranked link and a click. GEO aims for your brand or product to be named and cited inside an AI-generated answer.",
@@ -489,8 +528,9 @@ export const aiArticlesPart1: BlogArticle[] = [
       "Don't abandon SEO. AI assistants often rely on web search results, so ranking well still feeds AI visibility.",
     ],
     content: [
-      "Generative engine optimization (GEO) is one of the most searched marketing terms of the last year, and it's often presented as a replacement for SEO. For ecommerce brands, that framing is misleading. GEO is better understood as SEO's next layer: the same foundations, with a different finish line.",
-      "Here's how to think about the two, and how to split effort between them as a Shopify brand. For the practical steps, start with [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
+      "Generative engine optimization (GEO) is one of the most searched marketing terms of the last year, and it's often sold as a replacement for SEO. For ecommerce brands that framing is misleading. GEO is better understood as SEO's next layer: the same foundations, with a different finish line.",
+      "The shift is real, though, and it's already in the data. In Pew Research Center's study of real browsing behaviour, people clicked a regular search result on [8% of visits when Google showed an AI summary, versus 15% when it didn't](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/). Bain estimates that zero-click search is [reducing organic web traffic by 15% to 25%](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/). If organic search is a meaningful channel for your brand, some of those clicks are now answers.",
+      "Here's how to think about the two disciplines, and how to split your effort between them as a Shopify brand. For the practical steps, start with [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
     ],
     sections: [
       {
@@ -507,13 +547,16 @@ export const aiArticlesPart1: BlogArticle[] = [
       },
       {
         heading: "GEO vs SEO: the key differences",
-        bullets: [
-          "Goal: SEO wants a top-ranked link; GEO wants a mention or citation inside the answer.",
-          "Unit of success: SEO is measured per page and keyword; GEO is measured per question and brand mention.",
-          "What gets used: SEO ranks whole pages; AI answers often lift specific passages, facts and product attributes.",
-          "Trust signals: SEO leans heavily on links; GEO leans on consistency and corroboration across many sources, including reviews and forums.",
-          "Measurement: SEO has mature tools (Search Console, rank trackers); GEO is measured through AI referral traffic, prompt tracking and brand search growth.",
-        ],
+        table: {
+          headers: ["", "SEO", "GEO"],
+          rows: [
+            ["Goal", "A top-ranked link and a click", "A mention or citation inside the AI answer"],
+            ["Unit of success", "Rankings per page and keyword", "Mentions per question and brand"],
+            ["What gets used", "Whole pages", "Specific passages, facts and product attributes"],
+            ["Trust signals", "Links and on-page relevance", "Consistency and corroboration across many sources, including reviews and forums"],
+            ["Measurement", "Search Console and rank trackers", "AI referral traffic, prompt tracking and branded search growth"],
+          ],
+        },
       },
       {
         heading: "Where SEO and GEO overlap",
@@ -541,6 +584,19 @@ export const aiArticlesPart1: BlogArticle[] = [
       },
       {
         heading: "How to split your effort",
+        callout: {
+          title: "What zero-click search could cost you",
+          paragraphs: [
+            "A rough way to size your exposure, with example numbers:",
+          ],
+          rows: [
+            { label: "Organic sessions per month", value: "20,000" },
+            { label: "Share from informational queries", value: "30% (6,000 sessions)" },
+            { label: "If AI summaries halve clicks on those", value: "− 3,000 sessions" },
+            { label: "At 2% conversion and $70 AOV", value: "≈ $4,200 a month at risk" },
+          ],
+          note: "Illustrative. Pew measured clicks on regular results falling from 15% to 8% of visits when an AI summary appeared. Your exposure depends on how much of your organic traffic comes from informational, top-of-funnel queries.",
+        },
         paragraphs: [
           "For most DTC brands we recommend keeping SEO as the foundation and layering GEO on top. A practical split for a small team:",
         ],
@@ -607,16 +663,27 @@ export const aiArticlesPart1: BlogArticle[] = [
     keyTakeaways: [
       "There is no single 'average Shopify conversion rate'. Credible datasets put the typical store somewhere between roughly 1.4% and 3%, depending on how conversion is measured.",
       "Desktop usually converts better than mobile: Contentsquare's 2026 report puts desktop around 3.4% and mobile around 2.0%.",
-      "Shopify reports that AI-referred shoppers convert better than average, so this channel deserves its own line in your reporting.",
+      "AI-referred traffic converted 31% better than other traffic in Adobe's 2025 holiday data, so give this channel its own line in your reporting.",
       "Your most useful benchmark is your own store over time, split by device, traffic source and new vs returning visitors.",
     ],
     content: [
-      "'Is my conversion rate good?' is the question we hear most from founders. The honest answer is: it depends on what you sell, who you sell to and where your traffic comes from. But benchmarks are still useful as a sanity check, as long as you know what's behind them.",
-      "Below we summarise the main 2026 benchmark sources, explain why they disagree, and show how AI-referred traffic is changing the picture.",
+      "Conversion rate is the multiplier on everything else you spend. Two stores buying the same traffic at the same cost can have very different businesses if one converts at 1.4% and the other at 3%. That's why 'is my conversion rate good?' is the question we hear most from founders.",
+      "The honest answer is that it depends on what you sell, who you sell to and where your traffic comes from. But benchmarks are still a useful sanity check, as long as you know what's behind them. Below we pull together the main sources for 2026, explain why they disagree, and show how AI-referred traffic is changing the picture.",
     ],
     sections: [
       {
         heading: "What is the average Shopify conversion rate in 2026?",
+        table: {
+          caption: "These figures come from different datasets and definitions, so compare them with care.",
+          headers: ["Benchmark", "Figure", "Source"],
+          rows: [
+            ["Median Shopify store conversion rate", "~1.4%", "[Littledata, via Red Stag Fulfillment](https://redstagfulfillment.com/average-conversion-rate-for-shopify-stores/)"],
+            ["Average desktop conversion rate", "3.4%", "[Contentsquare 2026, via Shopify](https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates)"],
+            ["Average mobile conversion rate", "2.0%", "[Contentsquare 2026, via Shopify](https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates)"],
+            ["Average cart abandonment rate", "~70%", "[Baymard Institute](https://baymard.com/blog/cart-abandonment-rate-statistics)"],
+            ["AI-referred traffic vs other traffic", "Converted 31% better (2025 holiday season)", "[Adobe Analytics](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf)"],
+          ],
+        },
         paragraphs: [
           "Different datasets give different answers because they sample different stores and define conversion differently. Here's the range you'll see:",
         ],
@@ -646,12 +713,27 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         heading: "How AI-referred traffic converts",
         paragraphs: [
-          "AI assistants send a new kind of visitor: someone who has already asked a detailed question, compared options and been recommended your product. [Shopify reported](https://www.shopify.com/enterprise/blog/ai-search-insights) that AI-referred shoppers convert better and spend more than average, and that AI referral sessions to Shopify stores grew more than 8x year-over-year as of Q1 2026.",
+          "AI assistants send a new kind of visitor: someone who has already asked a detailed question, compared options and been recommended your product. During the 2025 US holiday season, [Adobe found](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) that traffic from AI tools converted 31% better than other traffic, and Shopify reports that [AI-driven orders to its merchants tripled year over year](https://techcrunch.com/2026/08/05/shopify-says-ai-search-is-driving-more-traffic-and-sales-not-replacing-google/) by mid-2026.",
           "Volumes are still small for most brands, but they're growing fast. Track AI referrers (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com) as their own segment so you can see this channel's conversion rate and order value. To grow it, see [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
         ],
       },
       {
         heading: "How to benchmark your own store properly",
+        callout: {
+          title: "What a small conversion lift is worth",
+          paragraphs: [
+            "Small changes in conversion rate compound across every channel you pay for. With example numbers:",
+          ],
+          rows: [
+            { label: "Monthly sessions", value: "60,000" },
+            { label: "Conversion rate today", value: "1.8%" },
+            { label: "Average order value", value: "$75" },
+            { label: "Monthly revenue today", value: "$81,000" },
+            { label: "At 2.0% conversion", value: "$90,000" },
+            { label: "Difference", value: "+ $9,000 a month (+ $108,000 a year)" },
+          ],
+          note: "Illustrative. The extra revenue comes from traffic you're already paying for, which is why CRO usually pays back faster than buying more traffic.",
+        },
         steps: [
           "Pick one definition (orders divided by sessions is Shopify's default) and stick to it.",
           "Split by device, traffic source, and new vs returning visitors. A blended number hides almost everything.",
@@ -681,7 +763,7 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         question: "Does AI traffic convert better?",
         answer:
-          "Shopify reports that AI-referred shoppers convert better and spend more than average. Visitors arrive after asking detailed questions and receiving a recommendation, so intent is high.",
+          "Recent data says yes. [Adobe found](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) that traffic from AI tools converted 31% better than other traffic during the 2025 US holiday season. Visitors arrive after asking detailed questions and receiving a recommendation, so intent is high.",
       },
     ],
     relatedSlugs: [

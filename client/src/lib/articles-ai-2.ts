@@ -29,6 +29,11 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "$0", label: "extra cost: Sidekick is included with Shopify plans (limits vary by plan)", source: "Shopify", sourceUrl: "https://www.shopify.com/sidekick" },
+      { value: "+8.4%", label: "retail conversions associated with a 0.1s faster mobile site", source: "Deloitte for Google", sourceUrl: "https://web.dev/case-studies/milliseconds-make-millions" },
+      { value: "$6.77", label: "average revenue per recipient from abandoned cart emails", source: "Klaviyo 2026 benchmarks", sourceUrl: "https://www.klaviyo.com/blog/abandoned-cart-benchmarks" },
+    ],
     keyTakeaways: [
       "Start with what Shopify already includes: Sidekick and Shopify's built-in AI features cost nothing extra and cover a lot of ground.",
       "Choose tools by bottleneck, not by hype. A store with poor product pages needs content and CRO tools before personalisation.",
@@ -37,6 +42,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     content: [
       "Search the Shopify App Store for 'AI' and you'll get thousands of results. Most DTC brands don't need most of them (we explain why in [which Shopify apps actually improve conversion](/learning/shopify-apps-improve-conversion)). What they need is a small stack where each tool solves a specific bottleneck: understanding customers, helping them find the right product, answering their questions, or bringing them back.",
+      "Every tool also costs more than its subscription. Storefront apps add code, and speed is revenue: in a Deloitte study for Google, a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions](https://web.dev/case-studies/milliseconds-make-millions). So the bar for each tool is simple: it has to earn more than it costs, including the speed it takes away.",
       "Below is how we think about an AI stack for a Shopify brand, by use case. The tools named are well-established examples in each category, not paid placements. Always check current features, pricing and performance impact for your store.",
     ],
     sections: [
@@ -92,6 +98,7 @@ export const aiArticlesPart2: BlogArticle[] = [
         bullets: [
           "Klaviyo, the most common email and SMS platform for Shopify DTC brands, includes AI features for segment building, subject lines, send-time optimisation and predictive analytics such as expected next order date.",
           "What to look for: predictive metrics you can turn into flows (for example, a winback triggered before the predicted churn date).",
+          "Why it matters: Klaviyo's 2026 benchmarks put abandoned cart emails at [$6.77 in revenue per recipient on average, and $13.70 for the top 10% of brands](https://www.klaviyo.com/blog/abandoned-cart-benchmarks), so small improvements to your flows add up quickly.",
         ],
       },
       {
@@ -110,6 +117,19 @@ export const aiArticlesPart2: BlogArticle[] = [
       },
       {
         heading: "How to choose: a simple framework",
+        callout: {
+          title: "The break-even test for any paid app",
+          paragraphs: [
+            "An app has to pay for itself in margin, not revenue. With example numbers:",
+          ],
+          rows: [
+            { label: "App cost per month", value: "$300" },
+            { label: "Average order value", value: "$70" },
+            { label: "Contribution margin", value: "40% (≈ $28 per order)" },
+            { label: "Extra orders needed to break even", value: "≈ 11 a month" },
+          ],
+          note: "Illustrative. If the app also slows your store down, the bar is higher. Measure with a holdout or before-and-after test, not the app's own dashboard.",
+        },
         steps: [
           "Identify your biggest funnel leak (traffic quality, product page, cart, checkout, retention).",
           "Pick one tool that targets that leak, and set a success metric before installing.",
@@ -166,7 +186,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "Up to 40%", label: "visibility lift in AI answers from adding statistics, quotes and citations", source: "Aggarwal et al., KDD 2024", sourceUrl: "https://arxiv.org/abs/2311.09735" },
+      { value: "51%", label: "of benchmarked ecommerce sites have 'mediocre' or worse product page UX", source: "Baymard Institute", sourceUrl: "https://baymard.com/research/product-page" },
+      { value: "42%", label: "of shoppers say bad titles and descriptions are enough to abandon their cart", source: "Salsify, 2024", sourceUrl: "https://www.salsify.com/blog/consumer-behavior-why-shoppers-arent-buying" },
+      { value: "270%", label: "higher purchase likelihood for a product with five reviews vs none", source: "Spiegel Research Center", sourceUrl: "https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" },
     ],
     keyTakeaways: [
       "Write for questions, not adjectives: every product page should answer who it's for, what it's made of, how it fits or works, and how it compares.",
@@ -175,8 +197,9 @@ export const aiArticlesPart2: BlogArticle[] = [
       "Reviews with specific details are evidence AI assistants use. Make them crawlable.",
     ],
     content: [
-      "Most product pages are written to look good, not to be understood. A beautiful hero image, a poetic paragraph and a size chart buried in a pop-up might work for a human who's already sold on the brand. For an AI assistant deciding whether your product fits a shopper's question, it's almost empty.",
-      "The good news is that the product page an AI can cite is also the product page that converts better for humans: specific, scannable and honest. Here's the template we use. For the bigger picture, see [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
+      "Most product pages are written to look good, not to be understood. A beautiful hero image, a poetic paragraph and a size chart buried in a pop-up might work for a shopper who's already sold on the brand. For a new visitor, or an AI assistant deciding whether your product fits a shopper's question, the page is almost empty.",
+      "This is one of the most common leaks in ecommerce. Baymard Institute's benchmark of leading ecommerce sites rates [more than half of product pages as 'mediocre' or worse](https://baymard.com/research/product-page), and in Salsify's 2024 shopper research, [42% said bad product titles and descriptions are enough to make them abandon their cart](https://www.salsify.com/blog/consumer-behavior-why-shoppers-arent-buying).",
+      "The good news is that the product page an AI can cite is also the page that converts better for humans: specific, scannable and honest. Here's the template we use. For the bigger picture, see [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
     ],
     sections: [
       {
@@ -231,7 +254,7 @@ export const aiArticlesPart2: BlogArticle[] = [
           {
             heading: "7. Crawlable, detailed reviews",
             paragraphs: [
-              "Make sure review text appears in the page's HTML, not only after a widget loads. Encourage reviewers to mention specifics like fit, results and use case.",
+              "Make sure review text appears in the page's HTML, not only after a widget loads. Encourage reviewers to mention specifics like fit, results and use case. Northwestern's Spiegel Research Center found that purchase likelihood [peaks at an average rating of 4.2 to 4.5 stars](https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales), so a few honest four-star reviews help more than a wall of perfect fives.",
             ],
           },
         ],
@@ -257,6 +280,21 @@ export const aiArticlesPart2: BlogArticle[] = [
       },
       {
         heading: "Before and after: a quick example",
+        callout: {
+          title: "What one better product page is worth",
+          paragraphs: [
+            "Start with the pages that already get the most traffic. With example numbers:",
+          ],
+          rows: [
+            { label: "Sessions on your best-selling product page", value: "10,000 a month" },
+            { label: "Conversion rate today", value: "2.0%" },
+            { label: "Average order value", value: "$60" },
+            { label: "Revenue from that page", value: "$12,000 a month" },
+            { label: "At 2.4% conversion", value: "$14,400 a month" },
+            { label: "Difference", value: "+ $28,800 a year" },
+          ],
+          note: "Illustrative. Rewrite your top five product pages first; they usually carry a large share of revenue.",
+        },
         paragraphs: [
           "Before: 'The Cloud Tee. Impossibly soft. Your new favourite.'",
           "After: 'The Cloud Tee is a midweight 180gsm t-shirt made from 100% GOTS-certified organic cotton, with a relaxed fit that runs true to size. Best for everyday wear and layering; if you want a fitted look, size down. Machine washable at 30°C, pre-shrunk to under 3% shrinkage.'",
@@ -321,6 +359,11 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     author: AUTHOR,
+    stats: [
+      { value: "71%", label: "of consumers expect companies to deliver personalised interactions", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" },
+      { value: "10–15%", label: "typical revenue lift from personalisation done well", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" },
+      { value: "$6.77", label: "average revenue per recipient from abandoned cart emails", source: "Klaviyo 2026 benchmarks", sourceUrl: "https://www.klaviyo.com/blog/abandoned-cart-benchmarks" },
+    ],
     keyTakeaways: [
       "Personalisation only works with enough traffic and clean data. Start with simple, high-traffic touchpoints.",
       "The best first wins are usually returning-visitor experiences, cart recommendations and email and SMS flows.",
@@ -328,7 +371,8 @@ export const aiArticlesPart2: BlogArticle[] = [
       "Respect privacy: use first-party data, be transparent, and honour consent choices.",
     ],
     content: [
-      "AI personalisation promises a unique store for every shopper. In practice, most DTC brands get more from a few well-chosen personalised moments than from trying to personalise everything. The trick is knowing which moments matter and having the data to back them.",
+      "AI personalisation promises a unique store for every shopper. In practice, most DTC brands get more from a few well-chosen personalised moments than from trying to personalise everything. The trick is knowing which moments matter, and having the data to back them.",
+      "The upside is real. McKinsey's research found that [71% of consumers expect personalised interactions, and 76% get frustrated when they don't get them](https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying), and that personalisation most often drives a [10% to 15% revenue lift](https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying). But those results come from companies that measure carefully, and that's where most smaller brands go wrong.",
       "This playbook is for Shopify brands doing roughly $500k to $20m a year who want the benefits of personalisation without enterprise complexity.",
     ],
     sections: [
@@ -350,7 +394,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "Where to personalise first, in order",
         steps: [
-          "Email and SMS flows: browse abandonment, cart abandonment and post-purchase flows with dynamic product blocks. High impact and low risk.",
+          "Email and SMS flows: browse abandonment, cart abandonment and post-purchase flows with dynamic product blocks. High impact and low risk: Klaviyo's 2026 benchmarks put abandoned cart emails at [$6.77 in revenue per recipient on average](https://www.klaviyo.com/blog/abandoned-cart-benchmarks).",
           "Cart and post-add-to-cart recommendations: complementary products based on what's in the cart.",
           "Returning visitors: 'continue where you left off', recently viewed products and replenishment reminders for consumables.",
           "Product page recommendations: 'frequently bought together' and 'similar products' based on behaviour.",
@@ -369,6 +413,19 @@ export const aiArticlesPart2: BlogArticle[] = [
       },
       {
         heading: "How to measure personalisation properly",
+        callout: {
+          title: "Influenced revenue vs real revenue",
+          paragraphs: [
+            "Recommendation dashboards usually count every sale that touched a widget. A holdout test tells you what was actually added. With example numbers:",
+          ],
+          rows: [
+            { label: "Monthly revenue", value: "$100,000" },
+            { label: "Revenue 'influenced' by recommendations (dashboard)", value: "$15,000" },
+            { label: "Revenue per visitor lift in a holdout test", value: "3%" },
+            { label: "Real incremental revenue", value: "≈ $3,000 a month" },
+          ],
+          note: "Illustrative. A 3% lift is still worth having; it just changes how much you should pay for the tool.",
+        },
         paragraphs: [
           "The most common mistake is switching on personalisation and crediting it with every sale that touches a recommendation widget. That overstates impact. Instead, hold out a control group that sees the non-personalised experience and compare conversion rate, average order value and revenue per visitor between the two. Our guide to [running CRO experiments](/learning/cro-experiments-increase-revenue) covers the setup.",
         ],
@@ -432,7 +489,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "8x+", label: "growth in AI chatbot referrals to Shopify stores, year over year", source: "Shopify, Q1 2026", sourceUrl: "https://www.shopify.com/enterprise/blog/ai-search-insights" },
+      { value: "900M", label: "weekly ChatGPT users (February 2026)", source: "OpenAI, via TechCrunch", sourceUrl: "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" },
+      { value: "11x", label: "growth in Shopify orders attributed to AI search, January to November 2025", source: "Shopify, via TechCrunch", sourceUrl: "https://techcrunch.com/2025/11/04/shopify-says-ai-traffic-is-up-7x-since-january-ai-driven-orders-are-up-11x" },
+      { value: "8%", label: "of Google visits with an AI summary led to a click on a regular result (vs 15% without)", source: "Pew Research Center, 2025", sourceUrl: "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" },
     ],
     keyTakeaways: [
       "AI visibility fails in four places: access, data, content and trust. Check them in that order.",
@@ -441,6 +500,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     content: [
       "Many Shopify brands are invisible to AI assistants without knowing it. A blocked crawler, product details that only load in a pop-up, or a catalog with vague titles can be enough to keep you out of every ChatGPT answer in your category.",
+      "That matters more every quarter. ChatGPT reached [900 million weekly users](https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users) in February 2026, Shopify orders attributed to AI search grew [11x between January and November 2025](https://techcrunch.com/2025/11/04/shopify-says-ai-traffic-is-up-7x-since-january-ai-driven-orders-are-up-11x), and when Google shows an AI summary, people click a regular result [about half as often](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/). If assistants can't read your store, that demand goes to a competitor that's easier to understand.",
       "Use this checklist to audit your store in an afternoon. Each item includes what to check and why it matters.",
     ],
     sections: [
@@ -487,8 +547,16 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "How to score your store",
         paragraphs: [
-          "Give yourself one point per item. 16 to 20 means your foundations are strong; focus on corroboration and content depth. 10 to 15 means there are clear gaps; fix access and data first because they're fastest. Below 10 means AI assistants are likely skipping you; start with Part 1 today, then work through our guide to [getting recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
+          "Give yourself one point per item, then use this table to decide where to start:",
         ],
+        table: {
+          headers: ["Score", "What it means", "Where to start"],
+          rows: [
+            ["16–20", "Strong foundations", "Corroboration and content depth: reviews, third-party coverage and buying guides"],
+            ["10–15", "Clear gaps", "Access and data first, because they're the fastest fixes"],
+            ["Below 10", "AI assistants are probably skipping you", "Part 1 today, then our guide to [getting recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt)"],
+          ],
+        },
       },
       {
         heading: "What about llms.txt?",
@@ -545,6 +613,8 @@ export const aiArticlesPart2: BlogArticle[] = [
     author: AUTHOR,
     stats: [
       { value: "$0", label: "extra cost: Sidekick is included with Shopify plans (limits vary by plan)", source: "Shopify", sourceUrl: "https://www.shopify.com/sidekick" },
+      { value: "2.0%", label: "average mobile conversion rate, vs 3.4% on desktop", source: "Contentsquare 2026, via Shopify", sourceUrl: "https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates" },
+      { value: "~10%", label: "of experiments produce results that improve the bottom line", source: "Stefan Thomke, Harvard Business School", sourceUrl: "https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization" },
     ],
     keyTakeaways: [
       "Sidekick is included with Shopify plans, with features and limits that vary by plan, and it works inside your admin with your staff permissions.",
@@ -554,7 +624,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     content: [
       "Most founders still think of Shopify's AI as a product description writer. That was Shopify Magic a couple of years ago. [Sidekick](https://www.shopify.com/sidekick), Shopify's AI assistant, has grown into something more useful for conversion work: it can query your store data, build reports, help edit your theme and take actions in your admin.",
-      "Here's how we use Sidekick as part of a CRO process, including example prompts you can copy.",
+      "For most founders the real constraint is time, not tools. Building a funnel report by hand, pulling device splits and comparing periods can eat an afternoon, so it doesn't get done every week. Sidekick turns that into a question. Below is how we use it inside a CRO process, including prompts you can copy.",
     ],
     sections: [
       {
@@ -619,6 +689,16 @@ export const aiArticlesPart2: BlogArticle[] = [
       },
       {
         heading: "A weekly 20-minute Sidekick CRO routine",
+        callout: {
+          title: "The time maths",
+          rows: [
+            { label: "Reports built by hand each week", value: "4" },
+            { label: "Time per report", value: "30 minutes" },
+            { label: "Time per year", value: "≈ 104 hours" },
+            { label: "Time per year asking Sidekick (about a minute each)", value: "≈ 3.5 hours" },
+          ],
+          note: "Illustrative. The real win isn't the hours saved, it's that weekly analysis actually happens.",
+        },
         steps: [
           "Ask for last week's conversion rate by device and traffic source, versus the previous week.",
           "Ask for the five products with the biggest drop in add-to-cart rate.",

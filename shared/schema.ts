@@ -81,6 +81,16 @@ export interface ArticleSection {
   /** Numbered steps; rendered as an ordered list. */
   steps?: string[];
   subsections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  /** Data table (cells support inline links). Rendered after the paragraphs. */
+  table?: { caption?: string; headers: string[]; rows: string[][] };
+  /** Highlighted worked example, e.g. "Founder's math". Rendered at the end of the section. */
+  callout?: {
+    label?: string;
+    title: string;
+    paragraphs?: string[];
+    rows?: { label: string; value: string }[];
+    note?: string;
+  };
 }
 
 export interface BlogArticle {
