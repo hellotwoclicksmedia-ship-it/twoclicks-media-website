@@ -5,41 +5,6 @@ import type { BlogArticle } from "@shared/schema";
 const PUBLISHED = "2026-11-28";
 const AUTHOR = "TwoClicks Media team";
 
-const SRC = {
-  shopifyAiSearch: {
-    title: "Shopify: AI-referred shoppers convert better and spend more (2026)",
-    url: "https://www.shopify.com/enterprise/blog/ai-search-insights",
-  },
-  shopifyGeo: {
-    title: "Shopify: Generative engine optimization guide",
-    url: "https://www.shopify.com/enterprise/blog/generative-engine-optimization",
-  },
-  geoPaper: {
-    title: "Aggarwal et al., GEO: Generative Engine Optimization (KDD 2024)",
-    url: "https://arxiv.org/abs/2311.09735",
-  },
-  openaiBots: { title: "OpenAI: Overview of OpenAI crawlers", url: "https://platform.openai.com/docs/bots" },
-  googleProductSchema: {
-    title: "Google Search Central: Product structured data",
-    url: "https://developers.google.com/search/docs/appearance/structured-data/product",
-  },
-  googleMerchantListing: {
-    title: "Google Search Central: Merchant listing structured data",
-    url: "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
-  },
-  shopifySidekick: { title: "Shopify: Sidekick", url: "https://www.shopify.com/sidekick" },
-  shopifyWinter26: {
-    title: "Shopify: Winter '26 Edition",
-    url: "https://www.shopify.com/news/winter-26-edition-renaissance",
-  },
-  shopifyAi: { title: "Shopify: AI tools for commerce", url: "https://www.shopify.com/ai" },
-  shopifyRobots: {
-    title: "Shopify Help Center: Editing robots.txt.liquid",
-    url: "https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt",
-  },
-  llmsTxt: { title: "llms.txt proposal", url: "https://llmstxt.org/" },
-  shopifyUcp: { title: "Shopify: Universal Commerce Protocol", url: "https://www.shopify.com/ucp" },
-};
 
 export const aiArticlesPart2: BlogArticle[] = [
   // 6 ─────────────────────────────────────────────────────── BEST AI TOOLS
@@ -71,21 +36,21 @@ export const aiArticlesPart2: BlogArticle[] = [
       "Features and pricing change fast. Treat this as a map of categories and examples, and check current details before installing.",
     ],
     content: [
-      "Search the Shopify App Store for 'AI' and you'll get thousands of results. Most DTC brands don't need most of them. What they need is a small stack where each tool solves a specific bottleneck: understanding customers, helping them find the right product, answering their questions, or bringing them back.",
+      "Search the Shopify App Store for 'AI' and you'll get thousands of results. Most DTC brands don't need most of them (we explain why in [which Shopify apps actually improve conversion](/learning/shopify-apps-improve-conversion)). What they need is a small stack where each tool solves a specific bottleneck: understanding customers, helping them find the right product, answering their questions, or bringing them back.",
       "Below is how we think about an AI stack for a Shopify brand, by use case. The tools named are well-established examples in each category, not paid placements. Always check current features, pricing and performance impact for your store.",
     ],
     sections: [
       {
         heading: "1. Built into Shopify: Sidekick and Shopify's AI features",
         paragraphs: [
-          "Before installing anything, use what you already pay for. Sidekick, Shopify's AI assistant, is included with Shopify plans (features and limits vary by plan). It can answer questions about your store data, write ShopifyQL reports, help edit your theme, generate images and take actions in your admin, within your staff permissions.",
-          "Shopify's earlier generative features for writing product descriptions, emails and FAQ content now sit alongside Sidekick. For most small brands, this covers basic content and reporting needs.",
+          "Before installing anything, use what you already pay for. [Sidekick](https://www.shopify.com/sidekick), Shopify's AI assistant, is included with Shopify plans (features and limits vary by plan). It can answer questions about your store data, write ShopifyQL reports, help edit your theme ([new in the Winter '26 Edition](https://www.shopify.com/news/winter-26-edition-renaissance)), generate images and take actions in your admin, within your staff permissions.",
+          "Shopify's earlier generative features for writing product descriptions, emails and FAQ content now sit alongside Sidekick. For most small brands, this covers basic content and reporting needs. Our [Sidekick CRO guide](/learning/shopify-sidekick-for-cro) shows how to use it day to day.",
         ],
       },
       {
         heading: "2. Analytics and insight",
         bullets: [
-          "Microsoft Clarity (free): heatmaps and session recordings with AI-generated summaries. A great first CRO research tool.",
+          "[Microsoft Clarity](https://clarity.microsoft.com/) (free): heatmaps and session recordings with AI-generated summaries. A great first CRO research tool.",
           "Attribution and profit analytics platforms such as Triple Whale and Lifetimely add AI assistants that answer questions about marketing performance and customer lifetime value.",
           "What to look for: answers you can trace back to the underlying data, not just confident summaries.",
         ],
@@ -95,7 +60,7 @@ export const aiArticlesPart2: BlogArticle[] = [
         bullets: [
           "Shopify-native testing tools such as Shoplift (theme and page testing) and Intelligems (price, shipping and offer testing) are popular with DTC brands. Several use AI to suggest tests or speed up analysis.",
           "What to look for: proper statistics, clear sample-size guidance, and minimal flicker or speed impact.",
-          "Avoid: tools that change your site automatically with no visible hypothesis.",
+          "Avoid: tools that change your site automatically with no visible hypothesis. Here's [how to run AI-assisted CRO properly](/learning/ai-conversion-rate-optimization-shopify).",
         ],
       },
       {
@@ -110,7 +75,7 @@ export const aiArticlesPart2: BlogArticle[] = [
         heading: "5. Personalisation and recommendations",
         bullets: [
           "Recommendation and personalisation platforms such as Rebuy and Nosto use AI to power 'frequently bought together', cart upsells and personalised product grids.",
-          "Best for: stores with enough traffic and catalog depth for recommendations to matter.",
+          "Best for: stores with enough traffic and catalog depth for recommendations to matter (see our [AI personalisation playbook](/learning/ai-personalization-shopify-playbook)).",
           "Watch out for: stacking several upsell apps, which slows the store and annoys shoppers.",
         ],
       },
@@ -148,7 +113,7 @@ export const aiArticlesPart2: BlogArticle[] = [
         steps: [
           "Identify your biggest funnel leak (traffic quality, product page, cart, checkout, retention).",
           "Pick one tool that targets that leak, and set a success metric before installing.",
-          "Measure page speed before and after installing it.",
+          "Measure page speed before and after installing it with [PageSpeed Insights](https://pagespeed.web.dev/).",
           "Review after 30 to 60 days and remove it if it hasn't earned its place.",
         ],
       },
@@ -170,7 +135,6 @@ export const aiArticlesPart2: BlogArticle[] = [
           "Only if it can access accurate order, product and policy data and hand off to a human when needed. A chatbot that gives wrong answers damages trust and conversion.",
       },
     ],
-    sources: [SRC.shopifySidekick, SRC.shopifyWinter26, SRC.shopifyAi, { title: "Microsoft Clarity", url: "https://clarity.microsoft.com/" }],
     relatedSlugs: [
       "shopify-sidekick-for-cro",
       "ai-conversion-rate-optimization-shopify",
@@ -202,7 +166,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "Up to 40%", label: "visibility lift in AI answers from adding statistics, quotes and citations", source: "Aggarwal et al., KDD 2024" },
+      { value: "Up to 40%", label: "visibility lift in AI answers from adding statistics, quotes and citations", source: "Aggarwal et al., KDD 2024", sourceUrl: "https://arxiv.org/abs/2311.09735" },
     ],
     keyTakeaways: [
       "Write for questions, not adjectives: every product page should answer who it's for, what it's made of, how it fits or works, and how it compares.",
@@ -212,14 +176,14 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     content: [
       "Most product pages are written to look good, not to be understood. A beautiful hero image, a poetic paragraph and a size chart buried in a pop-up might work for a human who's already sold on the brand. For an AI assistant deciding whether your product fits a shopper's question, it's almost empty.",
-      "The good news is that the product page an AI can cite is also the product page that converts better for humans: specific, scannable and honest. Here's the template we use.",
+      "The good news is that the product page an AI can cite is also the product page that converts better for humans: specific, scannable and honest. Here's the template we use. For the bigger picture, see [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
     ],
     sections: [
       {
         heading: "Why AI assistants skip vague product pages",
         paragraphs: [
           "When ChatGPT or Perplexity answers 'best merino base layer for skiing under $100', it needs to confirm several facts: material, weight or warmth, intended use, price and availability. If your page says 'our softest layer yet, made for adventure', the assistant can't verify any of them, so it names a competitor whose page can.",
-          "Research on generative engines found that content with specific statistics, quotations and citations is more likely to appear in AI answers. Product pages follow the same rule: specific beats impressive.",
+          "[Research on generative engines](https://arxiv.org/abs/2311.09735) found that content with specific statistics, quotations and citations is more likely to appear in AI answers. Product pages follow the same rule: specific beats impressive.",
         ],
       },
       {
@@ -275,20 +239,20 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "Structured data: say it twice, in code",
         paragraphs: [
-          "Product structured data (schema.org) tells search engines and AI systems the key facts in a machine-readable format. Most Shopify themes output basic Product markup, but it's often incomplete.",
+          "[Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) (schema.org) tells search engines and AI systems the key facts in a machine-readable format. Most Shopify themes output basic Product markup, but it's often incomplete.",
         ],
         bullets: [
           "Include name, description, image, brand, SKU and GTIN where available.",
           "Include an Offer with price, priceCurrency, availability and URL, for every variant.",
           "Add aggregateRating and review if you have genuine reviews.",
-          "Add shipping details and your merchant return policy, which Google supports for merchant listings.",
-          "Test with Google's Rich Results Test and fix warnings.",
+          "Add shipping details and your merchant return policy, which Google [supports for merchant listings](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing).",
+          "Test with Google's [Rich Results Test](https://search.google.com/test/rich-results) and fix warnings.",
         ],
       },
       {
         heading: "Your Shopify catalog is a product page too",
         paragraphs: [
-          "AI shopping channels connected through Shopify draw on your catalog data, not just your page design. Fill in product type and category, variant options, barcodes, and metafields for important attributes. Keep your Google Merchant Center feed in sync and free of errors.",
+          "[AI shopping channels](/learning/agentic-commerce-shopify-ai-shopping-agents) connected through Shopify draw on your catalog data, not just your page design. Fill in product type and category, variant options, barcodes, and metafields for important attributes. Keep your Google Merchant Center feed in sync and free of errors.",
         ],
       },
       {
@@ -328,7 +292,6 @@ export const aiArticlesPart2: BlogArticle[] = [
           "Most Shopify themes output basic Product structured data, but it is often missing fields such as GTIN, brand, reviews, shipping and returns. Check yours with Google's Rich Results Test.",
       },
     ],
-    sources: [SRC.geoPaper, SRC.googleProductSchema, SRC.googleMerchantListing, SRC.shopifyGeo],
     relatedSlugs: [
       "get-shopify-products-recommended-by-chatgpt",
       "is-your-shopify-store-invisible-to-ai-checklist",
@@ -372,7 +335,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "What AI personalisation actually means on Shopify",
         paragraphs: [
-          "At its simplest, personalisation means showing different content, products or offers based on what you know about a visitor: where they came from, what they've viewed, what they've bought and how they behave. AI helps by predicting which products or messages are most likely to be relevant, and by doing it automatically at scale.",
+          "At its simplest, personalisation means showing different content, products or offers based on what you know about a visitor: where they came from, what they've viewed, what they've bought and how they behave. AI helps by predicting which products or messages are most likely to be relevant, and by doing it automatically at scale. It's one part of a wider [AI-assisted CRO programme](/learning/ai-conversion-rate-optimization-shopify).",
         ],
       },
       {
@@ -398,16 +361,16 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "Tools to consider",
         bullets: [
-          "Recommendation and personalisation apps such as Rebuy, Nosto or Shopify's own Search & Discovery app for recommendation rules.",
+          "Recommendation and personalisation apps such as Rebuy, Nosto or Shopify's own [Search & Discovery app](https://apps.shopify.com/search-and-discovery) for recommendation rules.",
           "Klaviyo's predictive analytics for timing flows around expected next order date and churn risk.",
           "AI search apps that personalise search ranking for large catalogs.",
-          "Each app adds code, so measure page speed impact and avoid stacking overlapping tools.",
+          "Each app adds code, so measure [page speed](/learning/speed-optimization-checklist) impact and avoid stacking overlapping tools.",
         ],
       },
       {
         heading: "How to measure personalisation properly",
         paragraphs: [
-          "The most common mistake is switching on personalisation and crediting it with every sale that touches a recommendation widget. That overstates impact. Instead, hold out a control group that sees the non-personalised experience and compare conversion rate, average order value and revenue per visitor between the two.",
+          "The most common mistake is switching on personalisation and crediting it with every sale that touches a recommendation widget. That overstates impact. Instead, hold out a control group that sees the non-personalised experience and compare conversion rate, average order value and revenue per visitor between the two. Our guide to [running CRO experiments](/learning/cro-experiments-increase-revenue) covers the setup.",
         ],
         bullets: [
           "Run holdout tests for at least two full business cycles.",
@@ -439,7 +402,6 @@ export const aiArticlesPart2: BlogArticle[] = [
           "Compare a personalised group against a control group that doesn't see personalisation, and measure revenue per visitor and conversion rate, not just recommendation clicks.",
       },
     ],
-    sources: [SRC.shopifyAi, { title: "Shopify: Search & Discovery app", url: "https://apps.shopify.com/search-and-discovery" }],
     relatedSlugs: [
       "ai-conversion-rate-optimization-shopify",
       "best-ai-tools-for-shopify",
@@ -470,7 +432,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "8x+", label: "growth in AI chatbot referrals to Shopify stores, year over year", source: "Shopify, Q1 2026" },
+      { value: "8x+", label: "growth in AI chatbot referrals to Shopify stores, year over year", source: "Shopify, Q1 2026", sourceUrl: "https://www.shopify.com/enterprise/blog/ai-search-insights" },
     ],
     keyTakeaways: [
       "AI visibility fails in four places: access, data, content and trust. Check them in that order.",
@@ -485,7 +447,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "Part 1: Access (can AI crawlers reach you?)",
         steps: [
-          "Your robots.txt allows OAI-SearchBot (ChatGPT search), PerplexityBot and Googlebot. Check yourstore.com/robots.txt.",
+          "Your robots.txt allows [OAI-SearchBot](https://platform.openai.com/docs/bots) (ChatGPT search), PerplexityBot and Googlebot. Check yourstore.com/robots.txt.",
           "You've made a deliberate decision about GPTBot (training) and Google-Extended (Gemini training), rather than blocking or allowing by accident.",
           "Product descriptions, prices and reviews appear in the raw HTML ('View page source'), not only after scripts run.",
           "Important information isn't hidden behind click-to-open tabs, pop-ups or images of text.",
@@ -496,7 +458,7 @@ export const aiArticlesPart2: BlogArticle[] = [
         heading: "Part 2: Data (can AI understand your products?)",
         steps: [
           "Product titles include the product type and key attributes, not just a brand name.",
-          "Product structured data includes name, brand, image, SKU or GTIN, price, currency and availability for every variant.",
+          "[Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) includes name, brand, image, SKU or GTIN, price, currency and availability for every variant.",
           "Reviews and ratings are included in structured data where genuine reviews exist.",
           "Shipping details and return policy are stated in text and in structured data.",
           "Your Shopify catalog has correct product types, categories, barcodes and attribute metafields, and your Merchant Center feed has no errors.",
@@ -525,13 +487,13 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "How to score your store",
         paragraphs: [
-          "Give yourself one point per item. 16 to 20 means your foundations are strong; focus on corroboration and content depth. 10 to 15 means there are clear gaps; fix access and data first because they're fastest. Below 10 means AI assistants are likely skipping you; start with Part 1 today.",
+          "Give yourself one point per item. 16 to 20 means your foundations are strong; focus on corroboration and content depth. 10 to 15 means there are clear gaps; fix access and data first because they're fastest. Below 10 means AI assistants are likely skipping you; start with Part 1 today, then work through our guide to [getting recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
         ],
       },
       {
         heading: "What about llms.txt?",
         paragraphs: [
-          "llms.txt is a proposed standard for a plain-text file that summarises your site for language models. It's cheap to add, but as of today there's little public evidence that major AI search products rely on it. Treat it as optional, and prioritise the 20 items above.",
+          "[llms.txt](https://llmstxt.org/) is a proposed standard for a plain-text file that summarises your site for language models. It's cheap to add, but as of today there's little public evidence that major AI search products rely on it. Treat it as optional, and prioritise the 20 items above.",
         ],
       },
     ],
@@ -544,7 +506,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         question: "Does Shopify block AI crawlers by default?",
         answer:
-          "Shopify's default robots.txt is generally crawler-friendly, but apps, themes or manual edits can change it. Check your live robots.txt, and use the robots.txt.liquid template to make changes.",
+          "Shopify's default robots.txt is generally crawler-friendly, but apps, themes or manual edits can change it. Check your live robots.txt, and use the [robots.txt.liquid template](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt) to make changes.",
       },
       {
         question: "Do I need an llms.txt file?",
@@ -552,7 +514,6 @@ export const aiArticlesPart2: BlogArticle[] = [
           "It's optional. There's limited evidence that major AI search tools use it today. Crawl access, structured data and clear content matter much more.",
       },
     ],
-    sources: [SRC.openaiBots, SRC.shopifyRobots, SRC.googleProductSchema, SRC.llmsTxt, SRC.shopifyAiSearch],
     relatedSlugs: [
       "get-shopify-products-recommended-by-chatgpt",
       "shopify-product-pages-ai-assistants-cite",
@@ -583,7 +544,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "$0", label: "extra cost: Sidekick is included with Shopify plans (limits vary by plan)", source: "Shopify" },
+      { value: "$0", label: "extra cost: Sidekick is included with Shopify plans (limits vary by plan)", source: "Shopify", sourceUrl: "https://www.shopify.com/sidekick" },
     ],
     keyTakeaways: [
       "Sidekick is included with Shopify plans, with features and limits that vary by plan, and it works inside your admin with your staff permissions.",
@@ -592,7 +553,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       "Pair Sidekick's quantitative answers with qualitative research (reviews, recordings) for real CRO decisions.",
     ],
     content: [
-      "Most founders still think of Shopify's AI as a product description writer. That was Shopify Magic a couple of years ago. Sidekick, Shopify's AI assistant, has grown into something more useful for conversion work: it can query your store data, build reports, help edit your theme and take actions in your admin.",
+      "Most founders still think of Shopify's AI as a product description writer. That was Shopify Magic a couple of years ago. [Sidekick](https://www.shopify.com/sidekick), Shopify's AI assistant, has grown into something more useful for conversion work: it can query your store data, build reports, help edit your theme and take actions in your admin.",
       "Here's how we use Sidekick as part of a CRO process, including example prompts you can copy.",
     ],
     sections: [
@@ -601,7 +562,7 @@ export const aiArticlesPart2: BlogArticle[] = [
         bullets: [
           "Answer questions about your store using your Shopify data, respecting staff permissions.",
           "Write ShopifyQL queries and reports, including web performance and payments data.",
-          "Help edit your theme from a plain-language description, as part of Shopify's Winter '26 Edition updates.",
+          "Help edit your theme from a plain-language description, as part of Shopify's [Winter '26 Edition](https://www.shopify.com/news/winter-26-edition-renaissance) updates.",
           "Draft product descriptions, emails, FAQs and other content.",
           "Generate images and take admin actions such as creating customers or discounts.",
           "Work in the Shopify mobile app, so you can ask questions on the go.",
@@ -613,7 +574,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "Using Sidekick for conversion research",
         paragraphs: [
-          "Good CRO starts with knowing where the funnel leaks. Sidekick makes these questions fast to answer:",
+          "Good CRO starts with knowing where the funnel leaks (and how you compare with [Shopify conversion benchmarks](/learning/shopify-conversion-rate-benchmarks-2026)). Sidekick makes these questions fast to answer:",
         ],
         bullets: [
           "'Show me conversion rate by device for the last 90 days, compared with the previous 90 days.'",
@@ -650,8 +611,8 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "Where Sidekick isn't enough",
         bullets: [
-          "It tells you what is happening in your data, not why. Pair it with session recordings, reviews and surveys.",
-          "It doesn't replace A/B testing. Use a proper testing tool for changes that matter.",
+          "It tells you what is happening in your data, not why. Pair it with session recordings, reviews and surveys, as in our [AI CRO process](/learning/ai-conversion-rate-optimization-shopify).",
+          "It doesn't replace A/B testing. Use a proper testing tool for [changes that matter](/learning/cro-experiments-increase-revenue).",
           "It works within Shopify's data. Ad platform, email and attribution data live elsewhere.",
           "AI-generated content and code still need human review for accuracy, brand and performance.",
         ],
@@ -684,7 +645,6 @@ export const aiArticlesPart2: BlogArticle[] = [
           "Sidekick helps with analysis, content and making changes, but for reliable A/B tests you should use a dedicated testing tool with proper statistics.",
       },
     ],
-    sources: [SRC.shopifySidekick, SRC.shopifyWinter26, SRC.shopifyAi],
     relatedSlugs: [
       "ai-conversion-rate-optimization-shopify",
       "best-ai-tools-for-shopify",

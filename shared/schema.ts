@@ -90,7 +90,8 @@ export interface BlogArticle {
   summary: string;
   category: "conversion" | "speed" | "apps" | "ux" | "ai";
   readTime: string;
-  /** Intro paragraphs, shown before the sections. */
+  /** Intro paragraphs, shown before the sections.
+   *  Text fields support inline links written as [anchor text](url): cite sources inline, not in a list. */
   content: string[];
   checklist?: string[];
   /** SEO <title>; falls back to `${title} | TwoClicks`. Aim for 50-60 characters. */
@@ -107,10 +108,9 @@ export interface BlogArticle {
   keyTakeaways?: string[];
   sections?: ArticleSection[];
   faqs?: { question: string; answer: string }[];
-  sources?: { title: string; url: string }[];
   relatedSlugs?: string[];
   /** Headline numbers shown as stat cards. Only use figures with a source. */
-  stats?: { value: string; label: string; source?: string }[];
+  stats?: { value: string; label: string; source?: string; sourceUrl?: string }[];
 }
 
 export interface Service {
