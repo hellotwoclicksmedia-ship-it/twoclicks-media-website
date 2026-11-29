@@ -102,7 +102,7 @@ export const aiArticlesPart1: BlogArticle[] = [
           "Write buying guides for your category: 'how to choose a…', 'best … for …', '… vs …'. Be honest about which product suits which person, including when it's not yours.",
           "Add a short FAQ to key product and collection pages using the exact phrasing customers use.",
           "Use statistics and cite sources. A sentence like 'contains 10g of protein per serving (independently lab-tested)' is far more quotable than 'packed with protein'.",
-          "Keep each page focused on one intent, with clear headings. AI systems extract passages, so a well-labelled section is easier to quote.",
+          "Keep each page focused on one intent, with clear headings. AI systems extract passages, so a well-labeled section is easier to quote.",
         ],
       },
       {
@@ -249,14 +249,14 @@ export const aiArticlesPart1: BlogArticle[] = [
           {
             heading: "Universal Commerce Protocol (UCP)",
             paragraphs: [
-              "UCP is an open standard, released under the Apache 2.0 licence, that defines how AI agents discover products, build carts and check out with merchants. Shopify co-developed it with Google, and it launched at the National Retail Federation conference in January 2026. [Google says](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/) it is compatible with its Agent Payments Protocol (AP2), which handles payment authorisation.",
+              "UCP is an open standard, released under the Apache 2.0 license, that defines how AI agents discover products, build carts and check out with merchants. Shopify co-developed it with Google, and it launched at the National Retail Federation conference in January 2026. [Google says](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/) it is compatible with its Agent Payments Protocol (AP2), which handles payment authorization.",
               "The first surfaces are Google's AI Mode in Search and the Gemini app, where Shopify merchants can sell through embedded checkout. In the short term, Google requires an active Merchant Center account and an eligible product feed.",
             ],
           },
           {
             heading: "Agentic Commerce Protocol (ACP)",
             paragraphs: [
-              "ACP was co-developed by OpenAI and Stripe and launched alongside ChatGPT's Instant Checkout in 2025. In March 2026, [reporting indicated](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) OpenAI was scaling back Instant Checkout to prioritise product discovery in ChatGPT, with ACP remaining the infrastructure that connects shoppers to merchants.",
+              "ACP was co-developed by OpenAI and Stripe and launched alongside ChatGPT's Instant Checkout in 2025. In March 2026, [reporting indicated](https://www.digitalcommerce360.com/2026/03/06/openai-shifts-checkout-plans-agentic-commerce-strategy/) OpenAI was scaling back Instant Checkout to prioritize product discovery in ChatGPT, with ACP remaining the infrastructure that connects shoppers to merchants.",
               "For Shopify merchants, the practical route into ChatGPT is Shopify's Agentic Storefronts: products are discoverable in ChatGPT, and [buyers typically complete the purchase](https://www.digitalcommerce360.com/2026/03/17/shopify-integration-with-chatgpt-changes/) on the merchant's own storefront.",
             ],
           },
@@ -289,9 +289,9 @@ export const aiArticlesPart1: BlogArticle[] = [
         ],
       },
       {
-        heading: "What this means for conversion rate optimisation",
+        heading: "What this means for conversion rate optimization",
         paragraphs: [
-          "CRO doesn't go away when agents shop; it splits in two. [Human-facing CRO](/learning/ai-conversion-rate-optimization-shopify) still matters for the shoppers who click through from an AI answer, and they arrive with high intent, so the product page has to confirm the recommendation fast. Agent-facing CRO is about data completeness, policy clarity and price competitiveness, because that is what an agent optimises for.",
+          "CRO doesn't go away when agents shop; it splits in two. [Human-facing CRO](/learning/ai-conversion-rate-optimization-shopify) still matters for the shoppers who click through from an AI answer, and they arrive with high intent, so the product page has to confirm the recommendation fast. Agent-facing CRO is about data completeness, policy clarity and price competitiveness, because that is what an agent optimizes for.",
           "The brands that will win are the ones who treat their product data as a conversion asset, not an afterthought.",
         ],
       },
@@ -325,7 +325,7 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         question: "What's the difference between UCP and ACP?",
         answer:
-          "UCP was co-developed by Shopify and Google and is used for checkout in Google's AI Mode and Gemini. ACP was co-developed by OpenAI and Stripe for ChatGPT. Both aim to standardise how AI agents transact with merchants.",
+          "UCP was co-developed by Shopify and Google and is used for checkout in Google's AI Mode and Gemini. ACP was co-developed by OpenAI and Stripe for ChatGPT. Both aim to standardize how AI agents transact with merchants.",
       },
     ],
     relatedSlugs: [
@@ -344,7 +344,7 @@ export const aiArticlesPart1: BlogArticle[] = [
     metaDescription:
       "Where AI genuinely improves Shopify conversion rates (research, copy, testing, search) and where it wastes money. A practical guide from a Shopify CRO agency.",
     summary:
-      "AI can speed up almost every part of conversion rate optimisation, but it doesn't replace the method. Here's where AI earns its place in a Shopify CRO programme, and where it doesn't.",
+      "AI can speed up almost every part of conversion rate optimization, but it doesn't replace the method. Here's where AI earns its place in a Shopify CRO program, and where it doesn't.",
     category: "ai",
     readTime: "10 min read",
     primaryKeyword: "AI conversion rate optimization",
@@ -363,15 +363,15 @@ export const aiArticlesPart1: BlogArticle[] = [
       { value: "~70%", label: "average online cart abandonment rate", source: "Baymard Institute", sourceUrl: "https://baymard.com/blog/cart-abandonment-rate-statistics" },
     ],
     keyTakeaways: [
-      "AI is best at speed: summarising research, generating test ideas and variants, and analysing behaviour data faster than a human team.",
-      "AI is weakest at judgement: deciding what matters for your customers, and knowing when a 'winning' test is noise.",
+      "AI is best at speed: summarizing research, generating test ideas and variants, and analyzing behavior data faster than a human team.",
+      "AI is weakest at judgment: deciding what matters for your customers, and knowing when a 'winning' test is noise.",
       "The highest-ROI uses on Shopify today are research synthesis, on-site search, product content and testing velocity.",
       "Keep the CRO method intact: research, hypothesis, test, measure. AI speeds up each step; it doesn't replace any of them.",
     ],
     content: [
       "Every CRO tool now has 'AI' on the homepage. Some of it is genuinely useful; a lot of it is the same feature with a new label. For a founder, the question is simple: where does AI actually move conversion rate and revenue, and where is it a distraction?",
-      "Start with an uncomfortable fact about optimisation: most ideas don't work. Harvard Business School's Stefan Thomke has found that [only about 10% of experiments produce results that improve the bottom line](https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization). So the biggest gain from AI isn't a magic answer, it's speed: researching faster, testing more ideas, and learning sooner which 10% matter.",
-      "We use AI across our own CRO work with Shopify brands. This is our honest breakdown of what works, what doesn't, and how to set up an AI-assisted process without losing rigour.",
+      "Start with an uncomfortable fact about optimization: most ideas don't work. Harvard Business School's Stefan Thomke has found that [only about 10% of experiments produce results that improve the bottom line](https://www.library.hbs.edu/working-knowledge/creating-the-experimentation-organization). So the biggest gain from AI isn't a magic answer, it's speed: researching faster, testing more ideas, and learning sooner which 10% matter.",
+      "We use AI across our own CRO work with Shopify brands. This is our honest breakdown of what works, what doesn't, and how to set up an AI-assisted process without losing rigor.",
     ],
     sections: [
       {
@@ -384,7 +384,7 @@ export const aiArticlesPart1: BlogArticle[] = [
             ],
           },
           {
-            heading: "2. Behaviour analysis",
+            heading: "2. Behavior analysis",
             paragraphs: [
               "Tools like [Microsoft Clarity](https://clarity.microsoft.com/) and other heatmap and session-recording platforms now offer AI summaries of recordings and heatmaps. They won't tell you what to change, but they quickly point you to the pages and moments where people hesitate, rage-click or drop off.",
             ],
@@ -418,11 +418,11 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         heading: "Where AI is overhyped",
         bullets: [
-          "Fully automatic 'AI optimisation' that changes your site with no clear hypothesis. You lose the learning, and results are hard to trust.",
+          "Fully automatic 'AI optimization' that changes your site with no clear hypothesis. You lose the learning, and results are hard to trust.",
           "Generic AI chat widgets that answer badly. A bot that can't answer sizing or shipping questions accurately hurts trust more than it helps.",
           "AI-written pages with no real information. They are easy to produce and easy for shoppers and search engines to ignore.",
-          "Declaring winners early. AI tools that call tests on small samples produce confident-looking false positives. Statistical rigour still matters.",
-          "Personalisation on thin data. Without enough traffic and clean data, 'personalised' experiences are just random variation. Our [AI personalisation playbook](/learning/ai-personalization-shopify-playbook) explains when it pays off.",
+          "Declaring winners early. AI tools that call tests on small samples produce confident-looking false positives. Statistical rigor still matters.",
+          "Personalization on thin data. Without enough traffic and clean data, 'personalized' experiences are just random variation. Our [AI personalization playbook](/learning/ai-personalization-shopify-playbook) explains when it pays off.",
         ],
       },
       {
@@ -444,9 +444,9 @@ export const aiArticlesPart1: BlogArticle[] = [
           "Use AI to cluster the data into friction themes, then verify each theme against raw examples.",
           "Quantify each theme with analytics: which pages, devices and traffic sources are affected, and how much revenue is at stake.",
           "Write hypotheses in the form 'Because we saw X, we believe changing Y will improve Z for audience A'.",
-          "Use AI to generate several variants per hypothesis, then pick the strongest with human judgement.",
+          "Use AI to generate several variants per hypothesis, then pick the strongest with human judgment.",
           "Run proper A/B tests with a pre-set sample size and duration. Don't stop early. These [CRO experiments](/learning/cro-experiments-increase-revenue) are good places to start.",
-          "Use AI to summarise results and segment them, then record learnings so the next round starts smarter.",
+          "Use AI to summarize results and segment them, then record learnings so the next round starts smarter.",
         ],
       },
       {
@@ -461,7 +461,7 @@ export const aiArticlesPart1: BlogArticle[] = [
       },
     ],
     checklist: [
-      "Qualitative data sources collected and centralised",
+      "Qualitative data sources collected and centralized",
       "AI-generated themes verified against raw quotes",
       "Each hypothesis tied to evidence and a revenue estimate",
       "A/B tests use pre-set sample sizes",
@@ -471,14 +471,14 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     faqs: [
       {
-        question: "Can AI do conversion rate optimisation on its own?",
+        question: "Can AI do conversion rate optimization on its own?",
         answer:
-          "Not reliably. AI speeds up research, idea generation, content and analysis, but deciding what matters to your customers and interpreting results still needs human judgement and a proper testing method.",
+          "Not reliably. AI speeds up research, idea generation, content and analysis, but deciding what matters to your customers and interpreting results still needs human judgment and a proper testing method.",
       },
       {
         question: "What is the best AI tool for Shopify CRO?",
         answer:
-          "It depends on the bottleneck. For research, a general AI assistant plus your reviews and surveys goes a long way. For behaviour data, heatmap tools with AI summaries help. For large catalogs, AI search and recommendation apps usually have the biggest impact. We compare options in our guide to the [best AI tools for Shopify](/learning/best-ai-tools-for-shopify).",
+          "It depends on the bottleneck. For research, a general AI assistant plus your reviews and surveys goes a long way. For behavior data, heatmap tools with AI summaries help. For large catalogs, AI search and recommendation apps usually have the biggest impact. We compare options in our guide to the [best AI tools for Shopify](/learning/best-ai-tools-for-shopify).",
       },
       {
         question: "Does AI A/B testing need less traffic?",
@@ -529,20 +529,20 @@ export const aiArticlesPart1: BlogArticle[] = [
     ],
     content: [
       "Generative engine optimization (GEO) is one of the most searched marketing terms of the last year, and it's often sold as a replacement for SEO. For ecommerce brands that framing is misleading. GEO is better understood as SEO's next layer: the same foundations, with a different finish line.",
-      "The shift is real, though, and it's already in the data. In Pew Research Center's study of real browsing behaviour, people clicked a regular search result on [8% of visits when Google showed an AI summary, versus 15% when it didn't](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/). Bain estimates that zero-click search is [reducing organic web traffic by 15% to 25%](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/). If organic search is a meaningful channel for your brand, some of those clicks are now answers.",
+      "The shift is real, though, and it's already in the data. In Pew Research Center's study of real browsing behavior, people clicked a regular search result on [8% of visits when Google showed an AI summary, versus 15% when it didn't](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/). Bain estimates that zero-click search is [reducing organic web traffic by 15% to 25%](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/). If organic search is a meaningful channel for your brand, some of those clicks are now answers.",
       "Here's how to think about the two disciplines, and how to split your effort between them as a Shopify brand. For the practical steps, start with [how to get your products recommended by ChatGPT](/learning/get-shopify-products-recommended-by-chatgpt).",
     ],
     sections: [
       {
         heading: "What is SEO?",
         paragraphs: [
-          "Search engine optimisation is the practice of ranking your pages in search engines' organic results. For ecommerce, that means product pages, collection pages and content ranking for searches like 'linen bedding' or 'best protein powder for women', and winning the click.",
+          "Search engine optimization is the practice of ranking your pages in search engines' organic results. For ecommerce, that means product pages, collection pages and content ranking for searches like 'linen bedding' or 'best protein powder for women', and winning the click.",
         ],
       },
       {
         heading: "What is GEO?",
         paragraphs: [
-          "Generative engine optimisation is the practice of getting your brand, products and content included and cited in answers written by AI systems such as ChatGPT, Perplexity, Gemini, Copilot and Google's AI Overviews. You'll also see it called AEO (answer engine optimisation) or LLM SEO, and Shopify has a [useful primer on it](https://www.shopify.com/enterprise/blog/generative-engine-optimization). The term comes from [academic research published in 2024](https://arxiv.org/abs/2311.09735) (Aggarwal et al., KDD), which studied what makes content more visible in AI-generated answers.",
+          "Generative engine optimization is the practice of getting your brand, products and content included and cited in answers written by AI systems such as ChatGPT, Perplexity, Gemini, Copilot and Google's AI Overviews. You'll also see it called AEO (answer engine optimization) or LLM SEO, and Shopify has a [useful primer on it](https://www.shopify.com/enterprise/blog/generative-engine-optimization). The term comes from [academic research published in 2024](https://arxiv.org/abs/2311.09735) (Aggarwal et al., KDD), which studied what makes content more visible in AI-generated answers.",
         ],
       },
       {
@@ -601,8 +601,8 @@ export const aiArticlesPart1: BlogArticle[] = [
           "For most DTC brands we recommend keeping SEO as the foundation and layering GEO on top. A practical split for a small team:",
         ],
         steps: [
-          "Fix technical foundations once: crawlability, [speed](/learning/speed-optimization-checklist), structured data. This serves both.",
-          "Optimise product and collection pages with attribute-rich copy and FAQs. This serves both.",
+          "Fix technical foundations once: crawlability, [speed](/learning/shopify-speed-optimization-checklist), structured data. This serves both.",
+          "Optimize product and collection pages with attribute-rich copy and FAQs. This serves both.",
           "Publish one strong buying guide or comparison page per core category each month. This serves both, and especially GEO.",
           "Invest steadily in reviews and third-party coverage. This is mostly GEO, with SEO benefits from links.",
           "Track Google rankings and AI referrals side by side, and review them monthly.",
@@ -618,7 +618,7 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         question: "What's the difference between GEO and AEO?",
         answer:
-          "They describe almost the same thing. AEO (answer engine optimisation) is an older term from the era of featured snippets and voice assistants. GEO is the newer term focused on generative AI answers.",
+          "They describe almost the same thing. AEO (answer engine optimization) is an older term from the era of featured snippets and voice assistants. GEO is the newer term focused on generative AI answers.",
       },
       {
         question: "How do I track GEO performance?",
@@ -706,7 +706,7 @@ export const aiArticlesPart1: BlogArticle[] = [
       {
         heading: "Conversion rate by device",
         paragraphs: [
-          "Contentsquare's 2026 report, [cited by Shopify](https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates), found desktop conversion rates averaging about 3.4%, compared with about 2.0% for mobile. Most Shopify stores get the majority of traffic from mobile, so a weak mobile experience (often a [slow one](/learning/speed-optimization-checklist)) usually has the largest revenue impact.",
+          "Contentsquare's 2026 report, [cited by Shopify](https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates), found desktop conversion rates averaging about 3.4%, compared with about 2.0% for mobile. Most Shopify stores get the majority of traffic from mobile, so a weak mobile experience (often a [slow one](/learning/shopify-speed-optimization-checklist)) usually has the largest revenue impact.",
           "Some other datasets show a smaller gap or even the reverse, which is another reason to compare your own device split over time rather than relying on one number.",
         ],
       },

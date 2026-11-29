@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { useParams, Link } from "wouter";
-import { ArrowLeft, ArrowRight, CheckSquare, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckSquare, ChevronRight, Printer } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { CoverImage } from "@/components/blog/CoverImage";
@@ -23,6 +24,68 @@ import { cn } from "@/lib/utils";
 import type { BlogArticle } from "@shared/schema";
 
 const AUTHOR_FALLBACK = "TwoClicks Media team";
+const AGENCY_BIO =
+  "We're a Shopify CRO agency helping DTC founders turn the traffic they already have into revenue. These guides share the frameworks we use with our clients.";
+const DEFAULT_CTA = {
+  heading: "Want us to look at your store?",
+  text: "Book a free audit and we'll tell you exactly what's hurting conversion on your Shopify store, and what to fix first.",
+  button: "Book a free audit",
+  href: "/audit",
+};
+
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+}
+
+/** Author photo, initials for a named author without a photo, or the agency mark. Decorative: the name is printed beside it. */
+function AuthorAvatar({ article, size }: { article: BlogArticle; size: "sm" | "lg" }) {
+  const box = size === "sm" ? "h-11 w-11 text-sm" : "h-14 w-14 text-base";
+  if (article.authorImage) {
+    return <img src={article.authorImage} alt="" width={56} height={56} className={cn(box, "flex-none rounded-full object-cover")} />;
+  }
+  if (article.author) {
+    return (
+      <span aria-hidden="true" className={cn(box, "flex flex-none items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground")}>
+        {initials(article.author)}
+      </span>
+    );
+  }
+  return (
+    <img
+      src="/favicon.png"
+      alt=""
+      width={56}
+      height={56}
+      className={cn(box, "flex-none rounded-full border border-border bg-card", size === "sm" ? "p-1.5" : "p-2")}
+    />
+  );
+}
+
+function PrintChecklistButton() {
+  useEffect(() => {
+    const done = () => document.body.classList.remove("print-checklist");
+    window.addEventListener("afterprint", done);
+    return () => window.removeEventListener("afterprint", done);
+  }, []);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        document.body.classList.add("print-checklist");
+        window.print();
+      }}
+      className="no-print inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 font-sans text-sm font-medium text-foreground transition-colors hover:bg-muted"
+    >
+      <Printer className="h-4 w-4" aria-hidden="true" />
+      Print or save as PDF
+    </button>
+  );
+}
 
 function articleJsonLd(article: BlogArticle): JsonLd[] {
   const path = articlePath(article);
@@ -42,16 +105,33 @@ function articleJsonLd(article: BlogArticle): JsonLd[] {
       ...(article.keywords ? { keywords: article.keywords.join(", ") } : {}),
       articleSection: categoryLabels[article.category],
       inLanguage: "en",
-      author: { "@type": "Organization", name: article.author ?? SITE_NAME, url: `${SITE_URL}/` },
+      author: article.authorRole
+        ? { "@type": "Person", name: article.author, jobTitle: article.authorRole, worksFor: { "@id": `${SITE_URL}/#organization` } }
+        : { "@type": "Organization", name: article.author ?? SITE_NAME, url: `${SITE_URL}/` },
       publisher: { "@id": `${SITE_URL}/#organization` },
       image: cover ? coverOgImage(cover) : `${SITE_URL}/og-image.png`,
     },
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "Blog", path: "/learning" },
+      { name: "Learning", path: "/learning" },
       { name: article.title, path },
     ]),
   ];
+  if (article.howTo) {
+    const steps = (article.sections ?? []).filter((sec) => /^Step \d+/.test(sec.heading));
+    data.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: article.title,
+      description: article.metaDescription ?? article.summary,
+      step: steps.map((sec) => ({
+        "@type": "HowToStep",
+        name: sec.heading.replace(/^Step \d+:\s*/, ""),
+        text: stripLinks(sec.paragraphs?.[0] ?? sec.heading),
+        url: `${canonicalUrl(path)}#${slugify(sec.heading)}`,
+      })),
+    });
+  }
   if (article.faqs?.length) {
     data.push(faqJsonLd(article.faqs.map((f) => ({ question: f.question, answer: stripLinks(f.answer) }))));
   }
@@ -127,6 +207,21 @@ function DataTable({ table }: { table: NonNullable<Section["table"]> }) {
   );
 }
 
+function CodeBlock({ code }: { code: NonNullable<Section["code"]> }) {
+  return (
+    <figure className="not-prose my-8">
+      <pre className="overflow-x-auto rounded-2xl border border-border bg-card p-5 text-[13px] leading-relaxed text-foreground/90 sm:text-sm">
+        <code>{code.content}</code>
+      </pre>
+      {code.caption && (
+        <figcaption className="mt-2 font-sans text-xs text-muted-foreground">
+          <RichText text={code.caption} />
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 function Callout({ callout }: { callout: NonNullable<Section["callout"]> }) {
   return (
     <aside className="not-prose my-8 rounded-2xl border border-primary/30 bg-primary/[0.06] p-6 font-sans sm:p-7">
@@ -161,7 +256,12 @@ export default function ArticleDetail() {
     article ? article.metaTitle ?? `${article.title} | TwoClicks` : "Article Not Found | TwoClicks",
     article ? article.metaDescription ?? article.summary : "Article not found.",
     article
-      ? { type: "article", jsonLd: articleJsonLd(article), image: cover ? coverOgImage(cover) : undefined }
+      ? {
+          type: "article",
+          jsonLd: articleJsonLd(article),
+          image: cover ? coverOgImage(cover) : undefined,
+          socialDescription: article.socialDescription ?? article.summary,
+        }
       : { noindex: true },
   );
 
@@ -173,7 +273,7 @@ export default function ArticleDetail() {
           <Link href="/learning" data-testid="link-back-learning">
             <Button variant="outline">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to the blog
+              Back to Learning
             </Button>
           </Link>
         </div>
@@ -182,8 +282,8 @@ export default function ArticleDetail() {
   }
 
   const url = canonicalUrl(articlePath(article));
-  const date = article.dateModified ?? article.datePublished;
   const author = article.author ?? AUTHOR_FALLBACK;
+  const cta = article.cta ?? DEFAULT_CTA;
   const [lead, ...intro] = article.content;
   const sections = article.sections ?? [];
   const stats = article.stats ?? [];
@@ -199,7 +299,7 @@ export default function ArticleDetail() {
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link href="/learning" className="transition-colors hover:text-foreground" data-testid="link-back-learning">
-                  Blog
+                  Learning
                 </Link>
               </li>
               <li aria-hidden="true">
@@ -221,24 +321,26 @@ export default function ArticleDetail() {
 
           <div className="mt-8 flex items-center justify-between gap-4 border-y border-border py-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/favicon.png"
-                alt=""
-                width={44}
-                height={44}
-                className="h-11 w-11 flex-none rounded-full border border-border bg-card p-1.5"
-              />
+              <AuthorAvatar article={article} size="sm" />
               <div className="text-sm leading-tight">
-                <p className="font-semibold text-foreground">{author}</p>
+                <p className="text-foreground">
+                  <span className="font-semibold">{author}</span>
+                  {article.authorRole && <span className="text-muted-foreground"> · {article.authorRole}</span>}
+                </p>
                 <p className="mt-1 text-muted-foreground">
                   <span data-testid="text-article-read-time">{article.readTime}</span>
-                  {date && (
+                  {article.datePublished && (
                     <>
                       <span aria-hidden="true"> · </span>
-                      <time dateTime={date}>
-                        {article.dateModified ? "Updated " : ""}
-                        {formatDate(date)}
-                      </time>
+                      {article.dateModified && article.dateModified !== article.datePublished ? (
+                        <>
+                          Published <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>
+                          <span aria-hidden="true"> · </span>
+                          Updated <time dateTime={article.dateModified}>{formatDate(article.dateModified)}</time>
+                        </>
+                      ) : (
+                        <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>
+                      )}
                     </>
                   )}
                 </p>
@@ -369,6 +471,7 @@ export default function ArticleDetail() {
                   ))}
                 </ol>
               )}
+              {section.code && <CodeBlock code={section.code} />}
               {section.subsections?.map((sub) => (
                 <div key={sub.heading}>
                   <h3>{sub.heading}</h3>
@@ -392,7 +495,40 @@ export default function ArticleDetail() {
             </section>
           ))}
 
-          {article.checklist && (
+          {article.checklistGroups ? (
+            <section id="checklist-print">
+              <h2 id="checklist">{article.checklistTitle ?? "Checklist"}</h2>
+              {article.checklistIntro && (
+                <p>
+                  <RichText text={article.checklistIntro} />
+                </p>
+              )}
+              <PrintChecklistButton />
+              {(() => {
+                let n = 0;
+                return article.checklistGroups.map((group) => (
+                  <div key={group.title} className="mt-8">
+                    <h3>{group.title}</h3>
+                    <ul className="plain space-y-3">
+                      {group.items.map((item) => {
+                        n += 1;
+                        return (
+                          <li key={item} className="flex gap-3" data-testid={`text-checklist-${n}`}>
+                            <CheckSquare className="mt-[0.35em] h-5 w-5 flex-none text-primary" aria-hidden="true" />
+                            <span>
+                              <span className="font-sans font-semibold tabular-nums text-muted-foreground">{n}.</span>{" "}
+                              <RichText text={item} />
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ));
+              })()}
+            </section>
+          ) : (
+            article.checklist && (
             <section>
               <h2 id="checklist">Checklist</h2>
               <ul className="plain space-y-3">
@@ -406,7 +542,19 @@ export default function ArticleDetail() {
                 ))}
               </ul>
             </section>
+            )
           )}
+
+          <aside className="not-prose no-print my-12 rounded-2xl border border-primary/30 bg-primary/[0.08] p-6 font-sans sm:p-8">
+            <p className="text-xl font-bold leading-snug tracking-tight text-foreground sm:text-2xl">{cta.heading}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-foreground/80 sm:text-base">{cta.text}</p>
+            <Link href={cta.href} data-testid="link-article-audit">
+              <Button size="lg" className="mt-5" data-testid="button-article-cta">
+                {cta.button}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </aside>
 
           {article.faqs && article.faqs.length > 0 && (
             <section>
@@ -423,25 +571,14 @@ export default function ArticleDetail() {
           )}
 
           <div className="not-prose mt-12 flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 font-sans sm:flex-row sm:p-8">
-            <img
-              src="/favicon.png"
-              alt=""
-              width={56}
-              height={56}
-              className="h-14 w-14 flex-none rounded-full border border-border bg-background p-2"
-            />
+            <AuthorAvatar article={article} size="lg" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Written by</p>
               <p className="mt-1 text-lg font-semibold text-foreground">{author}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-                We're a Shopify CRO agency helping DTC founders turn the traffic they already have into revenue.
-                These guides share the frameworks we use with our clients.
-              </p>
-              <Link href="/audit" data-testid="link-article-audit">
-                <Button className="mt-5" data-testid="button-article-cta">
-                  Get a Shopify conversion audit
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+              {article.authorRole && <p className="text-sm text-muted-foreground">{article.authorRole}</p>}
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{article.authorBio ?? AGENCY_BIO}</p>
+              <Link href="/about" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">
+                More about TwoClicks →
               </Link>
             </div>
           </div>

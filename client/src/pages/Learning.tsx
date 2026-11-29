@@ -108,7 +108,7 @@ export default function Learning() {
 
   useDocumentTitle(
     "Shopify CRO & AI Commerce Blog | TwoClicks",
-    "Guides on Shopify conversion rate optimisation, AI search (GEO), agentic commerce and AI tools for DTC founders. Practical frameworks from a Shopify CRO agency.",
+    "Guides on Shopify conversion rate optimization, AI search (GEO), agentic commerce and AI tools for DTC founders. Practical frameworks from a Shopify CRO agency.",
   );
 
   const [featured, ...rest] = blogArticles;

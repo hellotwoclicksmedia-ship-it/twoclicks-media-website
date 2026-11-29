@@ -14,9 +14,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     title: "The best AI tools for Shopify stores in 2026, by use case",
     metaTitle: "Best AI Tools for Shopify Stores in 2026 (By Use Case)",
     metaDescription:
-      "The AI tools worth using on a Shopify store in 2026, grouped by job: analytics, CRO testing, search, personalisation, support, email, reviews and content.",
+      "The AI tools worth using on a Shopify store in 2026, grouped by job: analytics, CRO testing, search, personalization, support, email, reviews and content.",
     summary:
-      "There are thousands of 'AI' Shopify apps. Here's how we'd build an AI stack for a DTC brand, organised by the job each tool does, with what to look for and what to avoid.",
+      "There are thousands of 'AI' Shopify apps. Here's how we'd build an AI stack for a DTC brand, organized by the job each tool does, with what to look for and what to avoid.",
     category: "ai",
     readTime: "11 min read",
     primaryKeyword: "best AI tools for Shopify",
@@ -36,7 +36,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     ],
     keyTakeaways: [
       "Start with what Shopify already includes: Sidekick and Shopify's built-in AI features cost nothing extra and cover a lot of ground.",
-      "Choose tools by bottleneck, not by hype. A store with poor product pages needs content and CRO tools before personalisation.",
+      "Choose tools by bottleneck, not by hype. A store with poor product pages needs content and CRO tools before personalization.",
       "Every app adds code. Check each tool's impact on page speed and remove what doesn't earn its keep.",
       "Features and pricing change fast. Treat this as a map of categories and examples, and check current details before installing.",
     ],
@@ -78,10 +78,10 @@ export const aiArticlesPart2: BlogArticle[] = [
         ],
       },
       {
-        heading: "5. Personalisation and recommendations",
+        heading: "5. Personalization and recommendations",
         bullets: [
-          "Recommendation and personalisation platforms such as Rebuy and Nosto use AI to power 'frequently bought together', cart upsells and personalised product grids.",
-          "Best for: stores with enough traffic and catalog depth for recommendations to matter (see our [AI personalisation playbook](/learning/ai-personalization-shopify-playbook)).",
+          "Recommendation and personalization platforms such as Rebuy and Nosto use AI to power 'frequently bought together', cart upsells and personalized product grids.",
+          "Best for: stores with enough traffic and catalog depth for recommendations to matter (see our [AI personalization playbook](/learning/ai-personalization-shopify-playbook)).",
           "Watch out for: stacking several upsell apps, which slows the store and annoys shoppers.",
         ],
       },
@@ -96,7 +96,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "7. Email and SMS",
         bullets: [
-          "Klaviyo, the most common email and SMS platform for Shopify DTC brands, includes AI features for segment building, subject lines, send-time optimisation and predictive analytics such as expected next order date.",
+          "Klaviyo, the most common email and SMS platform for Shopify DTC brands, includes AI features for segment building, subject lines, send-time optimization and predictive analytics such as expected next order date.",
           "What to look for: predictive metrics you can turn into flows (for example, a winback triggered before the predicted churn date).",
           "Why it matters: Klaviyo's 2026 benchmarks put abandoned cart emails at [$6.77 in revenue per recipient on average, and $13.70 for the top 10% of brands](https://www.klaviyo.com/blog/abandoned-cart-benchmarks), so small improvements to your flows add up quickly.",
         ],
@@ -296,7 +296,7 @@ export const aiArticlesPart2: BlogArticle[] = [
           note: "Illustrative. Rewrite your top five product pages first; they usually carry a large share of revenue.",
         },
         paragraphs: [
-          "Before: 'The Cloud Tee. Impossibly soft. Your new favourite.'",
+          "Before: 'The Cloud Tee. Impossibly soft. Your new favorite.'",
           "After: 'The Cloud Tee is a midweight 180gsm t-shirt made from 100% GOTS-certified organic cotton, with a relaxed fit that runs true to size. Best for everyday wear and layering; if you want a fitted look, size down. Machine washable at 30°C, pre-shrunk to under 3% shrinkage.'",
           "The second version answers five shopper questions in three sentences, and every one of them is something an AI assistant can quote.",
         ],
@@ -344,9 +344,9 @@ export const aiArticlesPart2: BlogArticle[] = [
     title: "AI personalization on Shopify: a practical playbook for DTC brands",
     metaTitle: "AI Personalization on Shopify: A Practical DTC Playbook",
     metaDescription:
-      "How DTC brands can use AI personalization on Shopify without an enterprise budget: what to personalise first, data you need, tools, and how to measure the lift.",
+      "How DTC brands can use AI personalization on Shopify without an enterprise budget: what to personalize first, data you need, tools, and how to measure the lift.",
     summary:
-      "Personalisation used to need an enterprise budget. AI has made it accessible to DTC brands, but only if you start in the right places. Here's the order we recommend.",
+      "Personalization used to need an enterprise budget. AI has made it accessible to DTC brands, but only if you start in the right places. Here's the order we recommend.",
     category: "ai",
     readTime: "9 min read",
     primaryKeyword: "AI personalization ecommerce",
@@ -360,59 +360,59 @@ export const aiArticlesPart2: BlogArticle[] = [
     datePublished: PUBLISHED,
     author: AUTHOR,
     stats: [
-      { value: "71%", label: "of consumers expect companies to deliver personalised interactions", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" },
-      { value: "10–15%", label: "typical revenue lift from personalisation done well", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" },
+      { value: "71%", label: "of consumers expect companies to deliver personalized interactions", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" },
+      { value: "10–15%", label: "typical revenue lift from personalization done well", source: "McKinsey", sourceUrl: "https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" },
       { value: "$6.77", label: "average revenue per recipient from abandoned cart emails", source: "Klaviyo 2026 benchmarks", sourceUrl: "https://www.klaviyo.com/blog/abandoned-cart-benchmarks" },
     ],
     keyTakeaways: [
-      "Personalisation only works with enough traffic and clean data. Start with simple, high-traffic touchpoints.",
+      "Personalization only works with enough traffic and clean data. Start with simple, high-traffic touchpoints.",
       "The best first wins are usually returning-visitor experiences, cart recommendations and email and SMS flows.",
-      "Always test personalisation against a control group. 'Personalised' doesn't automatically mean better.",
+      "Always test personalization against a control group. 'Personalized' doesn't automatically mean better.",
       "Respect privacy: use first-party data, be transparent, and honour consent choices.",
     ],
     content: [
-      "AI personalisation promises a unique store for every shopper. In practice, most DTC brands get more from a few well-chosen personalised moments than from trying to personalise everything. The trick is knowing which moments matter, and having the data to back them.",
-      "The upside is real. McKinsey's research found that [71% of consumers expect personalised interactions, and 76% get frustrated when they don't get them](https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying), and that personalisation most often drives a [10% to 15% revenue lift](https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying). But those results come from companies that measure carefully, and that's where most smaller brands go wrong.",
-      "This playbook is for Shopify brands doing roughly $500k to $20m a year who want the benefits of personalisation without enterprise complexity.",
+      "AI personalization promises a unique store for every shopper. In practice, most DTC brands get more from a few well-chosen personalized moments than from trying to personalize everything. The trick is knowing which moments matter, and having the data to back them.",
+      "The upside is real. McKinsey's research found that [71% of consumers expect personalized interactions, and 76% get frustrated when they don't get them](https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying), and that personalization most often drives a [10% to 15% revenue lift](https://www.mckinsey.com/business-functions/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying). But those results come from companies that measure carefully, and that's where most smaller brands go wrong.",
+      "This playbook is for Shopify brands doing roughly $500k to $20m a year who want the benefits of personalization without enterprise complexity.",
     ],
     sections: [
       {
-        heading: "What AI personalisation actually means on Shopify",
+        heading: "What AI personalization actually means on Shopify",
         paragraphs: [
-          "At its simplest, personalisation means showing different content, products or offers based on what you know about a visitor: where they came from, what they've viewed, what they've bought and how they behave. AI helps by predicting which products or messages are most likely to be relevant, and by doing it automatically at scale. It's one part of a wider [AI-assisted CRO programme](/learning/ai-conversion-rate-optimization-shopify).",
+          "At its simplest, personalization means showing different content, products or offers based on what you know about a visitor: where they came from, what they've viewed, what they've bought and how they behave. AI helps by predicting which products or messages are most likely to be relevant, and by doing it automatically at scale. It's one part of a wider [AI-assisted CRO program](/learning/ai-conversion-rate-optimization-shopify).",
         ],
       },
       {
         heading: "Do you have enough data?",
         bullets: [
           "Traffic: recommendation models need volume. Low-traffic stores get more from good merchandising rules than from machine learning.",
-          "Catalog: personalisation matters most with dozens or hundreds of products. With five products, focus on the product page instead.",
+          "Catalog: personalization matters most with dozens or hundreds of products. With five products, focus on the product page instead.",
           "Clean data: consistent product types, tags and collections make recommendations far better.",
-          "Identity: email and SMS sign-ups let you recognise returning shoppers across visits and channels.",
+          "Identity: email and SMS sign-ups let you recognize returning shoppers across visits and channels.",
         ],
       },
       {
-        heading: "Where to personalise first, in order",
+        heading: "Where to personalize first, in order",
         steps: [
           "Email and SMS flows: browse abandonment, cart abandonment and post-purchase flows with dynamic product blocks. High impact and low risk: Klaviyo's 2026 benchmarks put abandoned cart emails at [$6.77 in revenue per recipient on average](https://www.klaviyo.com/blog/abandoned-cart-benchmarks).",
           "Cart and post-add-to-cart recommendations: complementary products based on what's in the cart.",
           "Returning visitors: 'continue where you left off', recently viewed products and replenishment reminders for consumables.",
-          "Product page recommendations: 'frequently bought together' and 'similar products' based on behaviour.",
+          "Product page recommendations: 'frequently bought together' and 'similar products' based on behavior.",
           "Traffic-source landing experiences: matching the hero message to the ad or campaign that brought the visitor.",
-          "Personalised collection sorting and search ranking for stores with large catalogs.",
+          "Personalized collection sorting and search ranking for stores with large catalogs.",
         ],
       },
       {
         heading: "Tools to consider",
         bullets: [
-          "Recommendation and personalisation apps such as Rebuy, Nosto or Shopify's own [Search & Discovery app](https://apps.shopify.com/search-and-discovery) for recommendation rules.",
+          "Recommendation and personalization apps such as Rebuy, Nosto or Shopify's own [Search & Discovery app](https://apps.shopify.com/search-and-discovery) for recommendation rules.",
           "Klaviyo's predictive analytics for timing flows around expected next order date and churn risk.",
-          "AI search apps that personalise search ranking for large catalogs.",
-          "Each app adds code, so measure [page speed](/learning/speed-optimization-checklist) impact and avoid stacking overlapping tools.",
+          "AI search apps that personalize search ranking for large catalogs.",
+          "Each app adds code, so measure [page speed](/learning/shopify-speed-optimization-checklist) impact and avoid stacking overlapping tools.",
         ],
       },
       {
-        heading: "How to measure personalisation properly",
+        heading: "How to measure personalization properly",
         callout: {
           title: "Influenced revenue vs real revenue",
           paragraphs: [
@@ -427,36 +427,36 @@ export const aiArticlesPart2: BlogArticle[] = [
           note: "Illustrative. A 3% lift is still worth having; it just changes how much you should pay for the tool.",
         },
         paragraphs: [
-          "The most common mistake is switching on personalisation and crediting it with every sale that touches a recommendation widget. That overstates impact. Instead, hold out a control group that sees the non-personalised experience and compare conversion rate, average order value and revenue per visitor between the two. Our guide to [running CRO experiments](/learning/cro-experiments-increase-revenue) covers the setup.",
+          "The most common mistake is switching on personalization and crediting it with every sale that touches a recommendation widget. That overstates impact. Instead, hold out a control group that sees the non-personalized experience and compare conversion rate, average order value and revenue per visitor between the two. Our guide to [running CRO experiments](/learning/cro-experiments-increase-revenue) covers the setup.",
         ],
         bullets: [
           "Run holdout tests for at least two full business cycles.",
           "Measure revenue per visitor, not only clicks on recommendations.",
-          "Watch for cannibalisation: recommendations that move sales around without growing them.",
+          "Watch for cannibalization: recommendations that move sales around without growing them.",
         ],
       },
       {
         heading: "Privacy and trust",
         paragraphs: [
-          "Personalisation should feel helpful, not creepy. Use first-party data you've collected with consent, follow your cookie and consent settings, and avoid referencing sensitive behaviour directly. A clear privacy policy and easy preference controls build the trust that makes personalisation work.",
+          "Personalization should feel helpful, not creepy. Use first-party data you've collected with consent, follow your cookie and consent settings, and avoid referencing sensitive behavior directly. A clear privacy policy and easy preference controls build the trust that makes personalization work.",
         ],
       },
     ],
     faqs: [
       {
-        question: "Is AI personalisation worth it for small Shopify stores?",
+        question: "Is AI personalization worth it for small Shopify stores?",
         answer:
-          "Start with personalised email and SMS flows and simple cart recommendations, which work at almost any size. Full on-site personalisation usually pays off once you have meaningful traffic and a broad catalog.",
+          "Start with personalized email and SMS flows and simple cart recommendations, which work at almost any size. Full on-site personalization usually pays off once you have meaningful traffic and a broad catalog.",
       },
       {
-        question: "What is the easiest personalisation to set up on Shopify?",
+        question: "What is the easiest personalization to set up on Shopify?",
         answer:
           "Abandoned browse and cart flows with dynamic product content, plus 'frequently bought together' recommendations in the cart. Both can be live within a day using common apps.",
       },
       {
-        question: "How do I know if personalisation is working?",
+        question: "How do I know if personalization is working?",
         answer:
-          "Compare a personalised group against a control group that doesn't see personalisation, and measure revenue per visitor and conversion rate, not just recommendation clicks.",
+          "Compare a personalized group against a control group that doesn't see personalization, and measure revenue per visitor and conversion rate, not just recommendation clicks.",
       },
     ],
     relatedSlugs: [
@@ -561,7 +561,7 @@ export const aiArticlesPart2: BlogArticle[] = [
       {
         heading: "What about llms.txt?",
         paragraphs: [
-          "[llms.txt](https://llmstxt.org/) is a proposed standard for a plain-text file that summarises your site for language models. It's cheap to add, but as of today there's little public evidence that major AI search products rely on it. Treat it as optional, and prioritise the 20 items above.",
+          "[llms.txt](https://llmstxt.org/) is a proposed standard for a plain-text file that summarizes your site for language models. It's cheap to add, but as of today there's little public evidence that major AI search products rely on it. Treat it as optional, and prioritize the 20 items above.",
         ],
       },
     ],
@@ -596,7 +596,7 @@ export const aiArticlesPart2: BlogArticle[] = [
     title: "Shopify Sidekick for CRO: how to use Shopify's AI assistant to grow conversion",
     metaTitle: "Shopify Sidekick for CRO: Use Shopify AI to Grow Sales",
     metaDescription:
-      "How to use Shopify Sidekick for conversion rate optimisation: funnel reports, product content, theme changes, and the prompts we use with DTC brands.",
+      "How to use Shopify Sidekick for conversion rate optimization: funnel reports, product content, theme changes, and the prompts we use with DTC brands.",
     summary:
       "Sidekick is included with your Shopify plan and can now write reports, edit your theme and take actions in your admin. Here's how to use it as a practical CRO assistant, with prompts.",
     category: "ai",

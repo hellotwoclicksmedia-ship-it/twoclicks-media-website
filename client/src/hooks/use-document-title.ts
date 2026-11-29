@@ -7,6 +7,7 @@ interface SeoOptions {
   noindex?: boolean;
   jsonLd?: JsonLd[];
   image?: string;
+  socialDescription?: string;
 }
 
 /**

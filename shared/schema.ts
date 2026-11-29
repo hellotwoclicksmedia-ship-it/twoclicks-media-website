@@ -81,6 +81,8 @@ export interface ArticleSection {
   /** Numbered steps; rendered as an ordered list. */
   steps?: string[];
   subsections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  /** Code example (e.g. Liquid), rendered after the paragraphs. */
+  code?: { language?: string; caption?: string; content: string };
   /** Data table (cells support inline links). Rendered after the paragraphs. */
   table?: { caption?: string; headers: string[]; rows: string[][] };
   /** Highlighted worked example, e.g. "Founder's math". Rendered at the end of the section. */
@@ -114,6 +116,21 @@ export interface BlogArticle {
   datePublished?: string;
   dateModified?: string;
   author?: string;
+  /** e.g. "Founder, TwoClicks Media". */
+  authorRole?: string;
+  authorBio?: string;
+  /** Path or URL of the author's photo. Without one, initials are shown. */
+  authorImage?: string;
+  /** Open Graph / Twitter description; falls back to the summary. */
+  socialDescription?: string;
+  /** Call to action shown right after the checklist. */
+  cta?: { heading: string; text: string; button: string; href: string };
+  /** Emit HowTo structured data built from the "Step N:" sections. */
+  howTo?: boolean;
+  /** Grouped checklist with continuous numbering (used instead of `checklist`). */
+  checklistTitle?: string;
+  checklistIntro?: string;
+  checklistGroups?: { title: string; items: string[] }[];
   /** Short direct answer shown at the top: what AI assistants and featured snippets quote. */
   keyTakeaways?: string[];
   sections?: ArticleSection[];

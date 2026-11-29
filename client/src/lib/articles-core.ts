@@ -123,7 +123,7 @@ export const coreArticles: BlogArticle[] = [
         heading: "5. Your mobile experience is slow or clumsy",
         paragraphs: [
           "Most Shopify traffic is mobile, and mobile is where conversion is lowest. Slow pages, layout that jumps around while loading, tiny tap targets and pop-ups that cover the screen all cost sales. Speed alone matters: in a Deloitte study for Google, a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions](https://web.dev/case-studies/milliseconds-make-millions).",
-          "The fix: test your top pages on a real phone over a mobile connection, check your Core Web Vitals in Shopify's [Web performance reports](" + URL.webPerf + "), and work through our [Shopify speed optimisation checklist](/learning/speed-optimization-checklist).",
+          "The fix: test your top pages on a real phone over a mobile connection, check your Core Web Vitals in Shopify's [Web performance reports](" + URL.webPerf + "), and work through our [Shopify speed optimization checklist](/learning/shopify-speed-optimization-checklist).",
         ],
       },
       {
@@ -176,7 +176,7 @@ export const coreArticles: BlogArticle[] = [
           note: "Illustrative. Every extra conversion comes from traffic you've already paid for, so fixing leaks usually pays back faster than buying more traffic.",
         },
         paragraphs: [
-          "Prioritise by impact, confidence and effort. Fixes to high-traffic pages such as product pages, the cart and mobile checkout almost always beat fixes to low-traffic pages, and clear bugs should be fixed straight away rather than tested.",
+          "Prioritize by impact, confidence and effort. Fixes to high-traffic pages such as product pages, the cart and mobile checkout almost always beat fixes to low-traffic pages, and clear bugs should be fixed straight away rather than tested.",
           "Bigger or riskier changes, like a new product page layout or a different offer structure, are worth A/B testing first. Here are [CRO experiments that consistently increase revenue](/learning/cro-experiments-increase-revenue) to get you started.",
         ],
       },
@@ -265,7 +265,7 @@ export const coreArticles: BlogArticle[] = [
         heading: "Why more apps often means lower conversion",
         paragraphs: [
           "Most storefront apps work by adding JavaScript, styles and extra network requests to your pages. Each one is small, but they add up: it's common to find stores loading more code from apps than from the theme itself.",
-          "That cost shows up in three ways. Pages get slower, especially on mobile ([here's how to fix that](/learning/speed-optimization-checklist)). The page gets noisier as badges, pop-ups and widgets compete for attention. And apps can conflict with each other, breaking features in ways that are hard to spot.",
+          "That cost shows up in three ways. Pages get slower, especially on mobile ([here's how to fix that](/learning/shopify-speed-optimization-checklist)). The page gets noisier as badges, pop-ups and widgets compete for attention. And apps can conflict with each other, breaking features in ways that are hard to spot.",
         ],
       },
       {
@@ -307,7 +307,7 @@ export const coreArticles: BlogArticle[] = [
         heading: "Apps that often hurt conversion",
         bullets: [
           "Multiple pop-ups: newsletter, spin-to-win and exit-intent pop-ups stacked on top of a cookie banner, especially on mobile.",
-          "Fake urgency and fake social proof: countdown timers that reset, or 'someone just bought this' notifications that aren't real. Shoppers increasingly recognise them, and they damage trust.",
+          "Fake urgency and fake social proof: countdown timers that reset, or 'someone just bought this' notifications that aren't real. Shoppers increasingly recognize them, and they damage trust.",
           "Heavy page builders and sliders, which often add a lot of code for effects shoppers don't need.",
           "Widgets that load on every page, such as chat, review carousels or upsell scripts loading sitewide when they're only needed in one place.",
           "Duplicate functionality: two apps doing reviews, or three doing upsells, each adding its own code.",
@@ -359,7 +359,7 @@ export const coreArticles: BlogArticle[] = [
       {
         heading: "What about AI apps?",
         paragraphs: [
-          "AI-powered apps follow the same rule: install them for a specific job, measure the result, and remove them if they don't earn their place. We've mapped out the [AI tools worth using on Shopify](/learning/best-ai-tools-for-shopify), organised by the problem each one solves.",
+          "AI-powered apps follow the same rule: install them for a specific job, measure the result, and remove them if they don't earn their place. We've mapped out the [AI tools worth using on Shopify](/learning/best-ai-tools-for-shopify), organized by the problem each one solves.",
         ],
       },
     ],
@@ -396,7 +396,7 @@ export const coreArticles: BlogArticle[] = [
     ],
     relatedSlugs: [
       "best-ai-tools-for-shopify",
-      "speed-optimization-checklist",
+      "shopify-speed-optimization-checklist",
       "why-shopify-conversion-rate-low",
     ],
   },
@@ -404,18 +404,17 @@ export const coreArticles: BlogArticle[] = [
   // ─────────────────────────────────────────────────── SPEED CHECKLIST
   {
     id: "3",
-    slug: "speed-optimization-checklist",
-    title: "Shopify speed optimisation checklist for DTC founders",
-    metaTitle: "Shopify Speed Optimization Checklist for DTC Founders",
-    metaDescription:
-      "A step-by-step checklist to make your Shopify store faster and pass Core Web Vitals: measure, audit apps, fix images, trim your theme and keep it fast.",
-    summary:
-      "A practical, step-by-step checklist to make your Shopify store faster and pass Core Web Vitals, without needing to be technical.",
+    slug: "shopify-speed-optimization-checklist",
+    title: "Shopify Speed Optimization Checklist: 21 Fixes for DTC Stores (2026)",
+    metaTitle: "Shopify Speed Optimization Checklist: 21 Fixes (2026)",
+    metaDescription: "A step-by-step Shopify speed checklist for founders. Hit Google's Core Web Vitals, fix images, apps and theme code, with no developer needed for most steps.",
+    socialDescription: "Most slow Shopify stores have the same 5 problems. Here is how to find and fix them in an afternoon.",
+    summary: "The exact order we work through when a DTC brand hires us for a speed audit: what to check, how to fix it, and when it's time to call a developer.",
     category: "speed",
     readTime: "10 min read",
     primaryKeyword: "Shopify speed optimization",
     keywords: [
-      "Shopify speed checklist",
+      "Shopify speed optimization checklist",
       "speed up Shopify store",
       "Shopify Core Web Vitals",
       "Shopify page speed",
@@ -423,153 +422,261 @@ export const coreArticles: BlogArticle[] = [
     ],
     datePublished: PUBLISHED,
     dateModified: UPDATED,
-    author: AUTHOR,
+    author: "Vraj Talati",
+    authorRole: "Founder, TwoClicks Media",
+    authorBio: "Vraj Talati founded TwoClicks Media, a Shopify CRO agency for DTC founders. This checklist is the order the team works through on every speed audit.",
+    howTo: true,
     stats: [
-      { value: "+8.4%", label: "retail conversions associated with a 0.1s faster mobile site", source: "Deloitte for Google", sourceUrl: "https://web.dev/case-studies/milliseconds-make-millions" },
-      { value: "48%", label: "of mobile sites pass all three Core Web Vitals", source: "Web Almanac 2025", sourceUrl: "https://almanac.httparchive.org/en/2025/performance" },
-      { value: "62%", label: "of mobile pages have a good LCP, the weakest Core Web Vital", source: "Web Almanac 2025", sourceUrl: "https://almanac.httparchive.org/en/2025/performance" },
+      {
+        value: "+8.4%",
+        label: "retail conversions associated with a 0.1s faster mobile site",
+        source: "Deloitte for Google",
+        sourceUrl: "https://web.dev/case-studies/milliseconds-make-millions",
+      },
+      {
+        value: "48%",
+        label: "of mobile sites pass all three Core Web Vitals",
+        source: "Web Almanac 2025",
+        sourceUrl: "https://almanac.httparchive.org/en/2025/performance",
+      },
+      {
+        value: "62%",
+        label: "of mobile pages have a good LCP, the weakest Core Web Vital",
+        source: "Web Almanac 2025",
+        sourceUrl: "https://almanac.httparchive.org/en/2025/performance",
+      },
     ],
     keyTakeaways: [
-      "Measure first: Shopify's Web performance reports show real-visitor Core Web Vitals, and PageSpeed Insights pinpoints specific problems.",
-      "Aim for Google's 'good' thresholds: LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less.",
-      "Apps and third-party scripts are usually the biggest cause of slow Shopify stores, followed by oversized images and heavy themes.",
-      "Speed work is never one-and-done. Re-check after every new app, theme change or campaign.",
+      "Judge speed on Core Web Vitals from real shoppers (LCP, INP and CLS), not the 0 to 100 PageSpeed score.",
+      "Images are usually the biggest win: right-size uploads, never lazy-load the hero, and let Shopify's CDN handle image formats.",
+      "Apps and tracking scripts come next: remove what doesn't earn its keep, and clean up code that old apps left behind.",
+      "Most of this needs no developer. Call one if mobile LCP stays above 4 s, or INP above 500 ms, after Steps 2 to 4.",
     ],
     content: [
-      "Page speed directly affects conversion. Slow pages lose impatient mobile shoppers before they ever see your product, and a page that jumps around while it loads makes people tap the wrong thing. In a Deloitte study for Google covering 37 brands, a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions and 9.2% higher average order values](https://web.dev/case-studies/milliseconds-make-millions).",
-      "Speed also feeds into search, because Core Web Vitals are part of [Google's page experience signals](https://developers.google.com/search/docs/appearance/page-experience). And most of the web still falls short: the 2025 Web Almanac found that [only 48% of mobile sites pass all three Core Web Vitals](https://almanac.httparchive.org/en/2025/performance).",
-      "The good news is that most Shopify speed problems come from a short list of causes, and you can fix many of them without touching code. Work through this checklist in order.",
+      "A slow store doesn't just annoy shoppers. It quietly taxes every rupee or dollar you spend on ads. Deloitte and Google studied mobile sites across retail, travel and luxury brands, and found that a [0.1-second improvement in mobile site speed was associated with 8.4% more retail conversions and 9.2% higher average order value](https://www.deloitte.com/ie/en/services/consulting/research/milliseconds-make-millions.html). That's a tenth of a second.",
+      "The good news: on Shopify, most speed problems come from the same five places: images, apps, theme code, fonts and third-party scripts. You can fix most of them yourself in an afternoon.",
+      "This checklist is the exact order we work through when a DTC brand hires TwoClicks for a speed audit. Each step tells you what to check, how to fix it, and when it's time to call a developer.",
+      "**What you need:** Shopify admin access, the free [PageSpeed Insights](https://pagespeed.web.dev/) tool (no login needed), and 2 to 3 hours.",
     ],
     sections: [
       {
-        heading: "Step 1: Measure your speed properly",
+        heading: "Step 1: Measure the right thing first",
         paragraphs: [
-          "Start with real-visitor data. Shopify's [Web performance reports](" + URL.webPerf + ") show your store's Core Web Vitals based on real visits over the last 30 days, and you can break them down by page type.",
-          "Then run [PageSpeed Insights](" + URL.psi + ") on your homepage, a collection page and your best-selling product page. It shows field data from real Chrome users where available, plus a lab test with specific recommendations.",
-          "Google defines a 'good' score for each Core Web Vital, measured at the 75th percentile of page visits ([here's how the thresholds were set](" + URL.cwvThresholds + ")):",
+          "Don't chase a 100/100 score. Google judges your store on three Core Web Vitals, measured on real shoppers' phones. Here are the targets:",
         ],
         table: {
-          caption: "Thresholds from [web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds), measured at the 75th percentile of page visits.",
-          headers: ["Metric", "What it measures", "Good", "Poor"],
+          caption: "Thresholds from Google's [Core Web Vitals guide](https://web.dev/articles/vitals), measured at the 75th percentile of page visits.",
+          headers: ["Metric", "What it means for a shopper", "Good", "Poor"],
           rows: [
-            ["Largest Contentful Paint (LCP)", "How quickly the main content, usually the hero or product image, appears", "≤ 2.5 s", "> 4 s"],
-            ["Interaction to Next Paint (INP)", "How quickly the page responds to taps and clicks", "≤ 200 ms", "> 500 ms"],
-            ["Cumulative Layout Shift (CLS)", "How much the layout jumps around while loading", "≤ 0.1", "> 0.25"],
+            [
+              "LCP (Largest Contentful Paint)",
+              "How fast the main image or headline shows up",
+              "2.5 s or less",
+              "Over 4 s",
+            ],
+            [
+              "INP (Interaction to Next Paint)",
+              "How fast the page reacts when they tap 'Add to cart'",
+              "200 ms or less",
+              "Over 500 ms",
+            ],
+            ["CLS (Cumulative Layout Shift)", "Whether things jump around while loading", "0.1 or less", "Over 0.25"],
           ],
         },
-      },
-      {
-        heading: "Step 2: Audit your apps and third-party scripts",
-        paragraphs: [
-          "On most slow Shopify stores we audit, apps and third-party scripts are the biggest single cause. Reviews widgets, chat, pop-ups, upsell tools, tracking pixels and heatmaps each add code that the browser has to download and run.",
-          "Remove apps you don't use, consolidate overlapping ones, and make sure each app only loads where it's needed. Our guide to [which Shopify apps actually improve conversion](/learning/shopify-apps-improve-conversion) walks through a full app audit.",
+        steps: [
+          "Open [PageSpeed Insights](https://pagespeed.web.dev/) and test three URLs: your homepage, your best-selling product page and your top collection page.",
+          "Look at the **Discover what your real users are experiencing** box at the top. That's field data from Chrome users, and it's what Google uses. The score below it is a lab simulation.",
+          "Always read the **Mobile** tab. Most DTC traffic is mobile.",
+          "Record LCP, INP and CLS for each URL in a sheet, with today's date. This is your baseline.",
+          "In your Shopify admin, open **Analytics > Reports** and find Shopify's [Web performance reports](https://help.shopify.com/en/manual/online-store/web-performance/web-performance-reports). They track the same Core Web Vitals over time, so you can spot which change made things worse.",
+          "**No data in the real-user box?** New or low-traffic stores often see this. Use the lab numbers until you have enough visits, and retest after every change.",
         ],
-        bullets: [
-          "Uninstall apps you no longer use, and check your theme for leftover code afterwards.",
-          "Turn off app embeds you don't need in the theme editor.",
-          "Load chat widgets only on pages where customers need them, or after the page has loaded.",
-          "Review tracking pixels and tags, and remove old ones from past campaigns.",
-        ],
-      },
-      {
-        heading: "Step 3: Fix your images",
-        paragraphs: [
-          "Images are usually the largest files on a store. Shopify's CDN can serve resized, modern-format images when your theme uses it properly, but oversized uploads and the wrong loading strategy still slow pages down.",
-        ],
-        bullets: [
-          "Upload images at a sensible size. Around 2,000 to 2,500 pixels on the long edge is plenty for most product photos.",
-          "Don't lazy-load your hero or main product image. It's usually your LCP element and should load first.",
-          "Do lazy-load images further down the page.",
-          "Avoid autoplaying hero videos and large image carousels, especially on mobile.",
-          "Set image dimensions so the browser can reserve space and avoid layout shift.",
-        ],
-      },
-      {
-        heading: "Step 4: Choose and trim your theme",
-        paragraphs: [
-          "Themes vary widely in how much code they load. A modern Online Store 2.0 theme built with performance in mind is a good baseline, while heavily customised or older themes often carry a lot of unused code.",
-        ],
-        bullets: [
-          "Remove sections and features you don't use.",
-          "Limit custom fonts to one or two families and a few weights.",
-          "Keep custom code changes minimal, and document them.",
-          "Before switching themes, test the new theme's speed with your own products and apps, not just the demo store.",
-        ],
-      },
-      {
-        heading: "Step 5: Reduce layout shift",
-        paragraphs: [
-          "Layout shift happens when content moves after it first appears: an announcement bar sliding in, a reviews widget pushing the page down, or images loading without dimensions. It's frustrating, and it causes mis-taps.",
-        ],
-        bullets: [
-          "Reserve space for banners, review stars and app widgets.",
-          "Set width and height on images and video embeds.",
-          "Avoid inserting content above what the shopper is already reading.",
-          "Use font loading settings that avoid large text reflows.",
-        ],
-      },
-      {
-        heading: "Step 6: Make interactions responsive",
-        paragraphs: [
-          "INP measures how quickly the page reacts when someone taps a button, opens a menu or picks a variant. Heavy JavaScript, usually from apps and tracking scripts, is the main cause of slow interactions. Removing unnecessary scripts in Step 2 is the biggest win. For custom features, ask your developer to break up long-running scripts.",
-        ],
-      },
-      {
-        heading: "Step 7: Keep it fast",
         callout: {
           title: "What faster pages could be worth",
-          paragraphs: [
-            "Using the Deloitte figure as a rough guide, with example numbers:",
-          ],
+          paragraphs: ["Using the Deloitte figure as a rough guide, with example numbers:"],
           rows: [
-            { label: "Monthly online revenue", value: "$80,000" },
-            { label: "Conversion lift associated with 0.1s faster mobile pages", value: "8.4%" },
-            { label: "Potential extra revenue", value: "≈ $6,700 a month" },
+            {
+              label: "Monthly online revenue",
+              value: "$80,000",
+            },
+            {
+              label: "Conversion lift associated with 0.1s faster mobile pages",
+              value: "8.4%",
+            },
+            {
+              label: "Potential extra revenue",
+              value: "≈ $6,700 a month",
+            },
           ],
           note: "Illustrative. The Deloitte figure is a correlation across 37 brands, not a guarantee, and it required faster pages across the whole journey. Measure your own before-and-after results.",
         },
+      },
+      {
+        heading: "Step 2: Fix your images (the biggest win)",
         paragraphs: [
-          "Speed is one of several things that drag conversion down. For the full picture, see [why your Shopify conversion rate is low](/learning/why-shopify-conversion-rate-low). To keep the gains you've made:",
+          "On most stores we audit, images are the main reason LCP is slow. The hero banner and the first product image are usually the culprits.",
         ],
-        bullets: [
-          "Check Shopify's Web performance reports every month.",
-          "Run PageSpeed Insights before and after installing any app or changing your theme.",
-          "Agree a simple rule with your team: no new app or script without a clear job and a speed check.",
+        steps: [
+          "**Resize before you upload.** Product images rarely need to be wider than 2048 px, and hero banners rarely need more than 2400 px. Anything bigger is wasted bytes.",
+          "**Compress them.** Run files through a free tool like [Squoosh](https://squoosh.app/) or [TinyPNG](https://tinypng.com/) before upload. Aim for under 200 KB per product image and under 400 KB for a hero.",
+          "**Don't convert to WebP by hand.** Shopify's CDN [automatically serves AVIF or WebP](https://shopify.dev/changelog/automatic-image-delivery-in-avif) to browsers that support them. Huge uploads only hurt when your theme serves the original file, which older themes and custom sections sometimes do.",
+          "**Lazy-load everything below the fold, never the hero.** Images further down the page should have `loading=\"lazy\"`. The first big image should load eagerly, with high priority, or LCP gets worse. Most Online Store 2.0 themes handle this, but check custom sections.",
+          "**Serve the right size per device.** Shopify's `image_url` and `image_tag` filters can output a list of widths, so phones download a small file ([Shopify's guide to responsive images](https://performance.shopify.com/blogs/blog/responsive-images-on-shopify-with-liquid)). If your developer hard-coded one big image size, ask them to fix it.",
+          "**Kill autoplay video and image sliders above the fold.** A single strong static image loads far faster, and gives shoppers one clear message.",
         ],
+        code: {
+          language: "liquid",
+          caption: "For your developer: a hero image that loads first, and a product image that lazy-loads, following [Shopify's image performance guidance](https://shopify.dev/docs/storefronts/themes/best-practices/performance/use-shopify-image-filters-efficiently).",
+          content: "{%- comment -%} Hero: load first, high priority {%- endcomment -%}\n{{ section.settings.image\n  | image_url: width: 2400\n  | image_tag:\n    widths: '600, 900, 1200, 1800, 2400',\n    sizes: '100vw',\n    loading: 'eager',\n    fetchpriority: 'high',\n    preload: true }}\n\n{%- comment -%} Further down the page: lazy-load {%- endcomment -%}\n{{ product.featured_image\n  | image_url: width: 1200\n  | image_tag:\n    widths: '300, 600, 900, 1200',\n    sizes: '(min-width: 990px) 50vw, 100vw',\n    loading: 'lazy' }}",
+        },
+        callout: {
+          label: "Quick test",
+          title: "Open your best-selling product page on your phone, over mobile data.",
+          paragraphs: ["If the main image takes more than 2 seconds to appear, start here."],
+        },
+      },
+      {
+        heading: "Step 3: Audit your apps (and what they left behind)",
+        paragraphs: [
+          "Every app that adds features to your storefront can add JavaScript that every shopper has to download. Shopify's own help center is blunt about tracking scripts: [the more scripts you have, the slower your store will run](https://help.shopify.com/en/manual/promoting-marketing/pixels/overview). Our guide to [which Shopify apps actually improve conversion](/learning/shopify-apps-improve-conversion) covers which ones are worth keeping.",
+        ],
+        steps: [
+          "**List every installed app** in Settings > Apps and sales channels. Next to each, write what it does, what it earns you, and whether it runs on the storefront.",
+          "**Remove anything you haven't used in 30 days**, or anything that duplicates another app (two review apps, two pop-ups, two upsell tools).",
+          "**Hunt for leftover code.** Shopify warns that [some apps add code to your theme that isn't removed when you uninstall them](https://help.shopify.com/en/manual/apps/uninstalling-apps). Search your theme files for the app's name, and for stray `<script>` tags or snippets in `theme.liquid`.",
+          "**Prefer apps built on theme app extensions.** Their blocks load only where you place them, and Shopify [removes them automatically when the app is uninstalled](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/ux). Ask the developer before you install.",
+          "**Test before and after.** Duplicate your theme, remove an app's embed in the copy, and run PageSpeed Insights on the preview. If LCP or INP improves noticeably, that app is expensive.",
+        ],
+        callout: {
+          label: "Rule of thumb",
+          title: "If an app can't show you the revenue it brings, it shouldn't get to slow down every page view.",
+        },
+      },
+      {
+        heading: "Step 4: Theme, fonts and tracking scripts",
+        paragraphs: [
+          "Once images and apps are clean, what's left is usually the theme itself, and the marketing tags stacked on top of it.",
+        ],
+        subsections: [
+          {
+            heading: "Theme",
+            bullets: [
+              "**Know your starting point.** Shopify's free [Dawn](https://themes.shopify.com/themes/dawn/styles/default) theme is a fast baseline. Heavy premium themes with mega menus, animations and many sections are often slower out of the box.",
+              "**Remove sections you don't use** on the homepage. Each one adds HTML, CSS and sometimes scripts.",
+              "**Check for render-blocking scripts.** PageSpeed Insights flags them. Scripts in `theme.liquid` without `defer` or `async` are a common cause.",
+              "**Watch for heavy Liquid loops**, like a collection page looping over every variant of every product. They slow down server response time (TTFB), and Shopify's Theme Inspector for Chrome shows which Liquid code is slowest. This one usually needs a developer.",
+            ],
+          },
+          {
+            heading: "Fonts",
+            bullets: [
+              "**Use one or two font families, max.** Every extra weight is another file.",
+              "**Prefer Shopify's font library or system fonts** over custom fonts loaded from Google Fonts or Adobe. If you use custom fonts, preload the main one and use `font-display: swap`.",
+            ],
+          },
+          {
+            heading: "Tracking and third-party scripts",
+            bullets: [
+              "**Count your pixels.** Meta, Google Ads, GA4, TikTok, Pinterest, Klaviyo, Hotjar, chat widgets: each one costs time.",
+              "**Move pixels to Shopify's Customer events** (Settings > Customer events) where possible. [Pixels added there run in a sandbox](https://shopify.dev/docs/apps/build/marketing-analytics/pixels), isolated from your theme, instead of being pasted into `theme.liquid`.",
+              "**Delay chat widgets and heatmaps** until the shopper scrolls or interacts. Nobody needs a chat bubble in the first second.",
+            ],
+          },
+        ],
+        callout: {
+          label: "When to call a developer",
+          title: "If your mobile LCP is still above 4 s, or INP above 500 ms, after Steps 2 to 4, the problem is likely in the theme code itself.",
+        },
       },
     ],
-    checklist: [
-      "Check Core Web Vitals in Shopify's Web performance reports",
-      "Run PageSpeed Insights on home, collection and product pages",
-      "Remove unused apps and leftover app code",
-      "Turn off unnecessary app embeds",
-      "Don't lazy-load the hero or main product image",
-      "Lazy-load images below the fold",
-      "Set dimensions on images and embeds",
-      "Limit fonts to one or two families",
-      "Remove old tracking pixels",
-      "Re-test after every app or theme change",
+    checklistTitle: "The 21-point checklist",
+    checklistIntro: "Print it or save it as a PDF. Work top to bottom: the early items give the biggest gains for the least effort.",
+    checklistGroups: [
+      {
+        title: "Measure",
+        items: [
+          "Test your homepage, top product and top collection page on PageSpeed Insights (Mobile)",
+          "Record LCP, INP and CLS from the real-user data as your baseline",
+          "Bookmark Shopify's Web performance reports",
+        ],
+      },
+      {
+        title: "Images",
+        items: [
+          "Resize product images to 2048 px wide max, and heroes to 2400 px",
+          "Compress to under 200 KB (product) and 400 KB (hero)",
+          "Lazy-load images below the fold, and keep the hero eager",
+          "Use `image_url` and `image_tag` with responsive widths, not one giant size",
+          "Remove autoplay video and sliders above the fold",
+        ],
+      },
+      {
+        title: "Apps",
+        items: [
+          "List every app, what it earns, and whether it loads on the storefront",
+          "Uninstall unused or duplicate apps",
+          "Clean leftover app code from `theme.liquid` and snippets",
+          "Choose apps that use theme app extensions",
+          "Test each heavy app's impact on a duplicate theme",
+        ],
+      },
+      {
+        title: "Theme",
+        items: [
+          "Remove unused homepage sections",
+          "Add `defer` to render-blocking scripts",
+          "Flag heavy Liquid loops for your developer",
+        ],
+      },
+      {
+        title: "Fonts",
+        items: [
+          "Limit fonts to one or two families",
+          "Use Shopify or system fonts, or preload custom ones with `font-display: swap`",
+        ],
+      },
+      {
+        title: "Scripts",
+        items: [
+          "Move tracking pixels to Shopify's Customer events",
+          "Delay chat widgets and heatmaps until interaction",
+        ],
+      },
+      {
+        title: "Verify",
+        items: ["Retest the same three URLs and compare against your baseline"],
+      },
     ],
+    cta: {
+      heading: "Get a free speed audit",
+      text: "Don't want to do this yourself? Send us your store URL. We'll run this checklist on your three key pages and send you a prioritized fix list within 48 hours. No sales call required.",
+      button: "Book your free speed audit",
+      href: "/audit",
+    },
     faqs: [
       {
-        question: "What is a good speed for a Shopify store?",
-        answer:
-          "Aim to pass Google's Core Web Vitals on real visits: Largest Contentful Paint of 2.5 seconds or less, Interaction to Next Paint of 200 milliseconds or less, and Cumulative Layout Shift of 0.1 or less.",
+        question: "What is a good PageSpeed score for a Shopify store?",
+        answer: "The score matters less than Core Web Vitals. Aim for LCP under 2.5 s, INP under 200 ms and CLS under 0.1 on mobile, measured on real visits. Plenty of stores pass Core Web Vitals with a modest mobile lab score, so judge yourself on the real-user data.",
+      },
+      {
+        question: "Do Shopify apps slow down my store?",
+        answer: "Apps that add scripts to your storefront do. Apps that only work in your admin, like inventory or accounting tools, don't affect what shoppers see.",
+      },
+      {
+        question: "Does uninstalling an app remove its code?",
+        answer: "Not always. Apps built on theme app extensions are removed cleanly, but older apps that edit your theme files can leave snippets behind. Check `theme.liquid` and the snippets folder after uninstalling.",
+      },
+      {
+        question: "Should I switch themes to get faster?",
+        answer: "Only after fixing images, apps and scripts. Those cause most slowdowns, and a new theme won't fix them if you reinstall the same apps.",
       },
       {
         question: "Does page speed affect SEO?",
-        answer:
-          "Yes, as one factor among many. Core Web Vitals are part of [Google's page experience signals](" + URL.pageExperience + "), although relevance and content quality matter more. Speed has a more direct effect on conversion.",
+        answer: "Yes, as one factor among many. Core Web Vitals are part of [Google's page experience signals](https://developers.google.com/search/docs/appearance/page-experience), although relevance and content quality matter more. Speed has a more direct effect on conversion.",
       },
       {
-        question: "Do I need a developer to speed up my Shopify store?",
-        answer:
-          "Not for the biggest wins. Removing unused apps, fixing images and trimming theme features can all be done in the Shopify admin. A developer helps with custom code, script loading and deeper theme work.",
-      },
-      {
-        question: "Why is my Shopify store slow on mobile but fine on desktop?",
-        answer:
-          "Phones have less processing power and often slower connections, so heavy JavaScript and large images hurt more. Always measure mobile separately, because that's where most Shopify traffic comes from.",
+        question: "How often should I check speed?",
+        answer: "Monthly, and every time you add an app, a new section or a tracking pixel.",
       },
     ],
     relatedSlugs: [
@@ -666,7 +773,7 @@ export const coreArticles: BlogArticle[] = [
           {
             heading: "7. Richer product cards",
             paragraphs: [
-              "Test adding star ratings, a one-line key benefit or colour swatches to product cards, so shoppers can compare products without opening every one.",
+              "Test adding star ratings, a one-line key benefit or color swatches to product cards, so shoppers can compare products without opening every one.",
             ],
           },
           {
@@ -737,15 +844,15 @@ export const coreArticles: BlogArticle[] = [
       {
         heading: "What if you don't have much traffic?",
         paragraphs: [
-          "A/B tests need volume. If your store gets a few hundred orders a month, small tweaks like button colours will never reach a reliable result.",
+          "A/B tests need volume. If your store gets a few hundred orders a month, small tweaks like button colors will never reach a reliable result.",
           "Focus instead on bigger, bolder changes that could plausibly move results a lot, fix obvious problems without testing them, and use qualitative research such as session recordings, customer interviews and surveys to guide decisions.",
         ],
       },
       {
         heading: "Can you A/B test on Shopify?",
         paragraphs: [
-          "Yes. Several Shopify testing apps can test themes, page templates, content and pricing without Shopify Plus. Checkout customisation is more restricted and depends on your plan, so most tests focus on product pages, collections and the cart.",
-          "If you're also personalising the store, keep a control group so you can tell what's actually working. Our [AI personalisation playbook](/learning/ai-personalization-shopify-playbook) explains how.",
+          "Yes. Several Shopify testing apps can test themes, page templates, content and pricing without Shopify Plus. Checkout customization is more restricted and depends on your plan, so most tests focus on product pages, collections and the cart.",
+          "If you're also personalizing the store, keep a control group so you can tell what's actually working. Our [AI personalization playbook](/learning/ai-personalization-shopify-playbook) explains how.",
         ],
       },
     ],
@@ -761,7 +868,7 @@ export const coreArticles: BlogArticle[] = [
       {
         question: "How long should an A/B test run?",
         answer:
-          "Until it reaches the sample size you planned, and for at least one to two full weeks so you capture both weekday and weekend behaviour. Stopping early because the results look good is the most common testing mistake.",
+          "Until it reaches the sample size you planned, and for at least one to two full weeks so you capture both weekday and weekend behavior. Stopping early because the results look good is the most common testing mistake.",
       },
       {
         question: "What should I test first on a Shopify store?",
@@ -776,7 +883,7 @@ export const coreArticles: BlogArticle[] = [
       {
         question: "What is a good result for a CRO test?",
         answer:
-          "Any reliable answer is a good result. Winners add revenue, and clear losers stop you rolling out a change that would have hurt. Be sceptical of very large uplifts on small samples.",
+          "Any reliable answer is a good result. Winners add revenue, and clear losers stop you rolling out a change that would have hurt. Be skeptical of very large uplifts on small samples.",
       },
     ],
     relatedSlugs: [

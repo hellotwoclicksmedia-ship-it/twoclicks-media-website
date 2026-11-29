@@ -1,6 +1,6 @@
-import { storage } from "./storage";
-import { insertAuditRequestSchema, insertContactSchema } from "../shared/schema";
-import { sendAuditNotificationEmail } from "./email";
+import { storage } from "./storage.js";
+import { insertAuditRequestSchema, insertContactSchema } from "../shared/schema.js";
+import { sendAuditNotificationEmail, sendContactNotificationEmail } from "./email.js";
 
 export async function submitAuditRequest(body: unknown) {
   const validatedData = insertAuditRequestSchema.parse(body);
@@ -15,7 +15,9 @@ export async function listAuditRequests() {
 
 export async function submitContact(body: unknown) {
   const validatedData = insertContactSchema.parse(body);
-  return storage.createContactSubmission(validatedData);
+  const submission = await storage.createContactSubmission(validatedData);
+  await sendContactNotificationEmail(validatedData);
+  return submission;
 }
 
 export async function listContactSubmissions() {
