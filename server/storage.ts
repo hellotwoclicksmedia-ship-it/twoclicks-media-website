@@ -8,7 +8,7 @@ import {
   users,
   auditRequests,
   contactSubmissions,
-} from "../shared/schema";
+} from "../shared/schema.js";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { eq, desc } from "drizzle-orm";
 import pg from "pg";
