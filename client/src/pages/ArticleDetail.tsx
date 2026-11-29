@@ -6,6 +6,7 @@ import { CoverImage } from "@/components/blog/CoverImage";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { ShareButtons } from "@/components/blog/ShareButtons";
 import { ArticleCard } from "@/components/blog/ArticleCard";
+import { RichText, stripLinks } from "@/components/blog/RichText";
 import { blogArticles } from "@/lib/data";
 import { articlePath, categoryLabels, formatDate, slugify } from "@/lib/blog";
 import { coverOgImage, getCover, photographerUrl, unsplashUrl } from "@/lib/covers";
@@ -51,7 +52,9 @@ function articleJsonLd(article: BlogArticle): JsonLd[] {
       { name: article.title, path },
     ]),
   ];
-  if (article.faqs?.length) data.push(faqJsonLd(article.faqs));
+  if (article.faqs?.length) {
+    data.push(faqJsonLd(article.faqs.map((f) => ({ question: f.question, answer: stripLinks(f.answer) }))));
+  }
   return data;
 }
 
@@ -64,6 +67,89 @@ function relatedArticles(article: BlogArticle, count = 3): BlogArticle[] {
     if (a.slug !== article.slug && a.category === article.category && !picked.includes(a)) picked.push(a);
   }
   return picked.slice(0, count);
+}
+
+type Section = NonNullable<BlogArticle["sections"]>[number];
+
+function DataTable({ table }: { table: NonNullable<Section["table"]> }) {
+  return (
+    <figure className="not-prose my-8 font-sans">
+      {/* Phones: one card per row, so no column is hidden off-screen. */}
+      <div className="space-y-3 sm:hidden">
+        {table.rows.map((row, r) => (
+          <div key={r} className="rounded-xl border border-border bg-card p-4">
+            <p className="font-semibold leading-snug text-foreground">
+              <RichText text={row[0]} />
+            </p>
+            <dl className="mt-3 space-y-2.5 text-[15px] leading-snug">
+              {row.slice(1).map((cell, c) => (
+                <div key={c}>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{table.headers[c + 1]}</dt>
+                  <dd className="mt-0.5 text-foreground/85">
+                    <RichText text={cell} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <div className="hidden overflow-x-auto rounded-2xl border border-border sm:block">
+        <table className="w-full min-w-[520px] border-collapse text-left text-[15px] leading-snug">
+          <thead className="bg-card">
+            <tr>
+              {table.headers.map((h) => (
+                <th key={h} scope="col" className="border-b border-border px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, r) => (
+              <tr key={r} className="border-b border-border last:border-0">
+                {row.map((cell, c) => (
+                  <td key={c} className={cn("px-4 py-3 align-top", c === 0 ? "font-medium text-foreground" : "text-foreground/80")}>
+                    <RichText text={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.caption && (
+        <figcaption className="mt-2 text-xs text-muted-foreground">
+          <RichText text={table.caption} />
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+function Callout({ callout }: { callout: NonNullable<Section["callout"]> }) {
+  return (
+    <aside className="not-prose my-8 rounded-2xl border border-primary/30 bg-primary/[0.06] p-6 font-sans sm:p-7">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{callout.label ?? "Founder's math"}</p>
+      <p className="mt-2 text-lg font-semibold leading-snug text-foreground">{callout.title}</p>
+      {callout.paragraphs?.map((p, i) => (
+        <p key={i} className="mt-3 text-[15px] leading-relaxed text-foreground/85">
+          <RichText text={p} />
+        </p>
+      ))}
+      {callout.rows && (
+        <dl className="mt-4 divide-y divide-border/70 rounded-xl border border-border bg-background/60">
+          {callout.rows.map((row) => (
+            <div key={row.label} className="flex items-baseline justify-between gap-4 px-4 py-2.5 text-[15px]">
+              <dt className="text-foreground/75">{row.label}</dt>
+              <dd className="text-right font-semibold tabular-nums text-foreground">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {callout.note && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{callout.note}</p>}
+    </aside>
+  );
 }
 
 export default function ArticleDetail() {
@@ -184,9 +270,15 @@ export default function ArticleDetail() {
         </figure>
 
         <div className="article-body mx-auto mt-12 max-w-[720px] px-5 sm:px-6">
-          {lead && <p className="lead" data-testid="text-content-0">{lead}</p>}
+          {lead && (
+            <p className="lead" data-testid="text-content-0">
+              <RichText text={lead} />
+            </p>
+          )}
           {intro.map((p, i) => (
-            <p key={i} data-testid={`text-content-${i + 1}`}>{p}</p>
+            <p key={i} data-testid={`text-content-${i + 1}`}>
+              <RichText text={p} />
+            </p>
           ))}
 
           {article.keyTakeaways && (
@@ -196,7 +288,9 @@ export default function ArticleDetail() {
                 {article.keyTakeaways.map((t, i) => (
                   <li key={i} className="flex gap-3">
                     <span className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-primary" aria-hidden="true" />
-                    <span>{t}</span>
+                    <span>
+                      <RichText text={t} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -215,7 +309,18 @@ export default function ArticleDetail() {
                 <div key={s.value + s.label} className="bg-card p-6">
                   <p className="text-4xl font-bold tracking-tight text-primary">{s.value}</p>
                   <p className="mt-2 text-sm leading-snug text-foreground/80">{s.label}</p>
-                  {s.source && <p className="mt-3 text-xs text-muted-foreground">Source: {s.source}</p>}
+                  {s.source && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      Source:{" "}
+                      {s.sourceUrl ? (
+                        <a href={s.sourceUrl} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">
+                          {s.source}
+                        </a>
+                      ) : (
+                        s.source
+                      )}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -240,28 +345,50 @@ export default function ArticleDetail() {
           {sections.map((section) => (
             <section key={section.heading}>
               <h2 id={slugify(section.heading)}>{section.heading}</h2>
-              {section.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+              {section.paragraphs?.map((p, i) => (
+                <p key={i}>
+                  <RichText text={p} />
+                </p>
+              ))}
+              {section.table && <DataTable table={section.table} />}
               {section.bullets && (
                 <ul>
-                  {section.bullets.map((b, i) => <li key={i}>{b}</li>)}
+                  {section.bullets.map((b, i) => (
+                    <li key={i}>
+                      <RichText text={b} />
+                    </li>
+                  ))}
                 </ul>
               )}
               {section.steps && (
                 <ol>
-                  {section.steps.map((b, i) => <li key={i}>{b}</li>)}
+                  {section.steps.map((b, i) => (
+                    <li key={i}>
+                      <RichText text={b} />
+                    </li>
+                  ))}
                 </ol>
               )}
               {section.subsections?.map((sub) => (
                 <div key={sub.heading}>
                   <h3>{sub.heading}</h3>
-                  {sub.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+                  {sub.paragraphs?.map((p, i) => (
+                    <p key={i}>
+                      <RichText text={p} />
+                    </p>
+                  ))}
                   {sub.bullets && (
                     <ul>
-                      {sub.bullets.map((b, i) => <li key={i}>{b}</li>)}
+                      {sub.bullets.map((b, i) => (
+                        <li key={i}>
+                          <RichText text={b} />
+                        </li>
+                      ))}
                     </ul>
                   )}
                 </div>
               ))}
+              {section.callout && <Callout callout={section.callout} />}
             </section>
           ))}
 
@@ -272,7 +399,9 @@ export default function ArticleDetail() {
                 {article.checklist.map((item, i) => (
                   <li key={i} className="flex gap-3" data-testid={`text-checklist-${i}`}>
                     <CheckSquare className="mt-[0.35em] h-5 w-5 flex-none text-primary" aria-hidden="true" />
-                    <span>{item}</span>
+                    <span>
+                      <RichText text={item} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -285,25 +414,12 @@ export default function ArticleDetail() {
               {article.faqs.map((faq) => (
                 <div key={faq.question}>
                   <h3>{faq.question}</h3>
-                  <p>{faq.answer}</p>
+                  <p>
+                    <RichText text={faq.answer} />
+                  </p>
                 </div>
               ))}
             </section>
-          )}
-
-          {article.sources && article.sources.length > 0 && (
-            <div className="not-prose mt-14 border-t border-border pt-8 font-sans">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Sources</p>
-              <ol className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
-                {article.sources.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
           )}
 
           <div className="not-prose mt-12 flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 font-sans sm:flex-row sm:p-8">

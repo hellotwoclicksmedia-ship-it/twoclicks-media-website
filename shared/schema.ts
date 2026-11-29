@@ -81,6 +81,16 @@ export interface ArticleSection {
   /** Numbered steps; rendered as an ordered list. */
   steps?: string[];
   subsections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
+  /** Data table (cells support inline links). Rendered after the paragraphs. */
+  table?: { caption?: string; headers: string[]; rows: string[][] };
+  /** Highlighted worked example, e.g. "Founder's math". Rendered at the end of the section. */
+  callout?: {
+    label?: string;
+    title: string;
+    paragraphs?: string[];
+    rows?: { label: string; value: string }[];
+    note?: string;
+  };
 }
 
 export interface BlogArticle {
@@ -90,7 +100,8 @@ export interface BlogArticle {
   summary: string;
   category: "conversion" | "speed" | "apps" | "ux" | "ai";
   readTime: string;
-  /** Intro paragraphs, shown before the sections. */
+  /** Intro paragraphs, shown before the sections.
+   *  Text fields support inline links written as [anchor text](url): cite sources inline, not in a list. */
   content: string[];
   checklist?: string[];
   /** SEO <title>; falls back to `${title} | TwoClicks`. Aim for 50-60 characters. */
@@ -107,10 +118,9 @@ export interface BlogArticle {
   keyTakeaways?: string[];
   sections?: ArticleSection[];
   faqs?: { question: string; answer: string }[];
-  sources?: { title: string; url: string }[];
   relatedSlugs?: string[];
   /** Headline numbers shown as stat cards. Only use figures with a source. */
-  stats?: { value: string; label: string; source?: string }[];
+  stats?: { value: string; label: string; source?: string; sourceUrl?: string }[];
 }
 
 export interface Service {
