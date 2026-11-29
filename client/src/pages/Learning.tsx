@@ -46,7 +46,7 @@ function FeaturedPost({ article }: { article: BlogArticle }) {
       className="group grid items-center gap-6 md:grid-cols-[1.2fr_1fr] md:gap-10"
       data-testid={`card-article-${article.id}`}
     >
-      <div className="overflow-hidden rounded-2xl">
+      <div className="overflow-hidden rounded-xl">
         <CoverImage
           slug={article.slug}
           priority
@@ -90,7 +90,7 @@ function PostRow({ article }: { article: BlogArticle }) {
           <MetaLine article={article} />
         </p>
       </div>
-      <div className="w-24 flex-none overflow-hidden rounded-lg sm:w-44">
+      <div className="w-24 flex-none overflow-hidden rounded-lg sm:w-44 sm:rounded-xl">
         <CoverImage
           slug={article.slug}
           ratio={[4, 3]}

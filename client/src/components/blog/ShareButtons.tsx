@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Check, Link2, Linkedin, Twitter } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const buttonClass =
   "inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
 
-export function ShareButtons({ url, title }: { url: string; title: string }) {
+export function ShareButtons({ url, title, vertical = false }: { url: string; title: string; vertical?: boolean }) {
   const [copied, setCopied] = useState(false);
   const enc = encodeURIComponent;
 
@@ -19,7 +20,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
   };
 
   return (
-    <div className="flex items-center gap-1">
+    <div className={cn("flex items-center gap-1", vertical && "flex-col")}>
       <a
         className={buttonClass}
         href={`https://twitter.com/intent/tweet?url=${enc(url)}&text=${enc(title)}`}
